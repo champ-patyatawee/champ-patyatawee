@@ -1,6 +1,6 @@
 ---
 name: k8s-blog-deploy
-description: Deploy a real Kubernetes lab on Windows/k3d and turn it into a screenshot-backed blog post in this repository — including manifests, verification, BrowserOS capture, article structure, build, preview, and approval-gated git publishing.
+description: Deploy or verify a real Kubernetes lab on Windows, including Hyper-V k3s with Longhorn and WSL2/k3d, then turn it into a screenshot-backed blog post in this repository — including manifests, verification, BrowserOS capture, article structure, build, preview, and approval-gated git publishing.
 license: MIT
 metadata:
   audience: developers
@@ -8,7 +8,8 @@ metadata:
 
 ## What I do
 
-- Deploys a real Kubernetes stack on the Windows/WSL2 k3d lab instead of writing a mock tutorial.
+- Deploys or verifies a real Kubernetes stack on Windows-hosted infrastructure instead of writing a mock tutorial.
+- Knows that the existing `D:\k3s-lab` cluster runs in Hyper-V VMs with Longhorn, not in WSL or as a Windows service.
 - Captures live UI and terminal evidence with BrowserOS Neo.
 - Produces an English blog post with pinned versions, runnable commands, real output, screenshots, architecture, troubleshooting, and cleanup.
 - Builds and previews the generated article before any git operation.
@@ -34,12 +35,37 @@ Do not use for a generic kubectl question with no lab or article deliverable.
 |---|---|
 | Blog repo | `D:\Champ\champ-patyatawee` (WSL `/mnt/d/Champ/champ-patyatawee`) |
 | Build | `cmd.exe /c "cd /d D:\Champ\champ-patyatawee && npm run build:blog"` |
-| Kubeconfig | `/mnt/c/Users/C/.kube/config` |
+| Existing k3s lab | `D:\k3s-lab`; Hyper-V internal switch `k3s-lab` |
+| Existing k3s API | `https://10.10.10.11:6443` (`ubuntu@10.10.10.11`) |
+| Kubeconfig | WSL labs: `/mnt/c/Users/C/.kube/config`; Hyper-V lab: run `sudo k3s kubectl` through `ubuntu@10.10.10.11` |
 | Browser | BrowserOS Neo on CDP `http://127.0.0.1:9110` |
 | Helm | `C:\Users\C\AppData\Local\Microsoft\WinGet\Packages\Helm.Helm_Microsoft.Winget.Source_8wekyb3d8bbwe\windows-amd64\helm.exe` |
 | Git push | Windows Git/SSH; WSL does not have the GitHub key |
 
 WSL may swallow `$VAR` and `$()` in long one-liners. Prefer explicit paths, short commands, or a small Node/Python helper for complex inspection.
+
+## Existing Hyper-V k3s lab
+
+Verified on 2026-12-09.
+
+- Four Hyper-V Generation 2 Ubuntu 24.04 VMs run on the internal switch `k3s-lab` (NAT `k3s-lab-nat`, subnet `10.10.10.0/24`).
+- Nodes: `k3s-server` at `10.10.10.11`, and `k3s-agent-0..2` at `10.10.10.12..14`.
+- `k3s-server` is the single control plane and runs `k3s v1.36.5+k3s1`; all four nodes are also Longhorn storage nodes.
+- The cluster has Longhorn storage classes `longhorn` and `longhorn-static` in addition to k3s `local-path`.
+- The lab files live under `D:\k3s-lab`: `provision-vms.ps1`, `cloud/`, `images/`, `seed/`, `vms/`, and `logs/`.
+- Do not check `k3s` with `systemctl` in WSL or look for a Windows k3s service. Those checks produce false negatives because k3s runs inside the Hyper-V VM.
+
+Check the current state from macOS through the Windows host:
+
+```bash
+WIN="$HOME/.codex/skills/windows-ssh/scripts/win_ssh.sh"
+$WIN exec 'powershell -NoProfile -Command Get-VM'
+$WIN exec 'ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new ubuntu@10.10.10.11 systemctl is-active k3s'
+$WIN exec 'ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new ubuntu@10.10.10.11 sudo k3s kubectl get nodes -o wide'
+$WIN exec 'ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new ubuntu@10.10.10.11 sudo k3s kubectl get nodes.longhorn.io -n longhorn-system'
+```
+
+If `provision-vms.ps1 -Recreate` fails at seed rebuild with `ls: /lab/seed: No such file or directory`, create `D:\k3s-lab\seed` and rerun the provisioner. Never remove the seed or VM disks while diagnosing unless the user explicitly requests a rebuild.
 
 ## Safety rules
 
@@ -244,8 +270,15 @@ git log -1 --oneline --decorate
 ### Storage
 
 - `local-path` binds data to one node and is not replicated storage.
+- The Hyper-V lab stores application PVCs on Longhorn. Check both Kubernetes volumes and `nodes.longhorn.io` before blaming k3s startup.
 - Raft HA does not replace snapshots or restore testing.
 - Do not delete Vault PVCs during cleanup without a verified backup.
+
+### Hyper-V lab hidden from WSL checks
+
+- WSL `Ubuntu` can be stopped while the Hyper-V k3s cluster is healthy. Check `Get-VM` first.
+- A missing `k3s.service` in WSL only proves that k3s is not installed in that distro; it says nothing about the VMs.
+- Access the control plane through `ubuntu@10.10.10.11` or a copied kubeconfig whose server points to `https://10.10.10.11:6443`.
 
 ## Definition of done
 

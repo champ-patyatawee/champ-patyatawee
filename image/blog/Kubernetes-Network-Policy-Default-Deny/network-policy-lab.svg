@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Kubernetes NetworkPolicy lab diagram</title>
+  <desc id="desc">A client is allowed to reach api and db on port 8080. An intruder is blocked. DNS is allowed to CoreDNS on port 53.</desc>
+
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#111111" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#111111"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#FF4D4F"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="630" fill="#F7F7F4"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <rect x="56" y="44" width="310" height="38" rx="8" fill="#111111"/>
+  <text x="76" y="69" fill="#D9FF2A" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="1.7">KUBERNETES / SECURITY LAB</text>
+
+  <text x="56" y="155" fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.8">Default allow is not a strategy.</text>
+  <text x="58" y="199" fill="#555555" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="500">A real k3s lab: deny everything, restore DNS, then allow one path.</text>
+
+  <rect x="58" y="278" width="244" height="142" rx="18" fill="#D9FF2A" stroke="#111111" stroke-width="3"/>
+  <rect x="66" y="286" width="244" height="142" rx="18" fill="#111111" opacity="0.12"/>
+  <text x="82" y="318" fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6">TRUSTED SOURCE</text>
+  <text x="82" y="358" fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="800">client</text>
+  <rect x="82" y="379" width="178" height="26" rx="7" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+  <text x="94" y="397" fill="#111111" font-family="monospace" font-size="14" font-weight="700">app=client</text>
+
+  <rect x="530" y="260" width="250" height="120" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <rect x="538" y="268" width="250" height="120" rx="18" fill="#111111" opacity="0.12"/>
+  <text x="554" y="296" fill="#1E50FF" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5">DESTINATION</text>
+  <text x="554" y="334" fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="800">api</text>
+  <text x="554" y="360" fill="#555555" font-family="monospace" font-size="14">app=api :8080</text>
+
+  <rect x="530" y="420" width="250" height="120" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <rect x="538" y="428" width="250" height="120" rx="18" fill="#111111" opacity="0.12"/>
+  <text x="554" y="456" fill="#1E50FF" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5">DESTINATION</text>
+  <text x="554" y="494" fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="800">db</text>
+  <text x="554" y="520" fill="#555555" font-family="monospace" font-size="14">app=db :8080</text>
+
+  <rect x="58" y="476" width="244" height="106" rx="18" fill="#F5A9D6" stroke="#111111" stroke-width="3"/>
+  <rect x="66" y="484" width="244" height="106" rx="18" fill="#111111" opacity="0.12"/>
+  <text x="82" y="511" fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6">UNTRUSTED SOURCE</text>
+  <text x="82" y="549" fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="800">intruder</text>
+  <text x="82" y="570" fill="#111111" font-family="monospace" font-size="13">role=untrusted</text>
+
+  <path d="M 304 349 C 390 349, 435 320, 524 320" fill="none" stroke="#111111" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M 302 390 C 388 545, 440 558, 524 515" fill="none" stroke="#111111" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="350" y="318" fill="#111111" font-family="monospace" font-size="14" font-weight="700">TCP/8080</text>
+  <text x="346" y="438" fill="#111111" font-family="monospace" font-size="14" font-weight="700">TCP/8080</text>
+
+  <path d="M 304 529 C 388 505, 448 407, 522 355" fill="none" stroke="#FF4D4F" stroke-width="4" stroke-dasharray="10 9" marker-end="url(#arrowRed)"/>
+  <circle cx="445" cy="457" r="24" fill="#FF4D4F" stroke="#111111" stroke-width="3"/>
+  <path d="M 435 447 L 455 467 M 455 447 L 435 467" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+
+  <rect x="884" y="336" width="258" height="142" rx="18" fill="#3BE8F6" stroke="#111111" stroke-width="3"/>
+  <rect x="892" y="344" width="258" height="142" rx="18" fill="#111111" opacity="0.12"/>
+  <text x="908" y="376" fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5">EXPLICIT DNS EGRESS</text>
+  <text x="908" y="416" fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="800">CoreDNS</text>
+  <text x="908" y="442" fill="#555555" font-family="monospace" font-size="14">kube-system</text>
+  <text x="908" y="463" fill="#555555" font-family="monospace" font-size="14">UDP + TCP / 53</text>
+
+  <path d="M 302 314 C 560 222, 842 270, 942 332" fill="none" stroke="#111111" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="784" y="261" fill="#111111" font-family="monospace" font-size="14" font-weight="700">DNS query</text>
+
+  <rect x="840" y="505" width="302" height="68" rx="14" fill="#111111"/>
+  <text x="862" y="532" fill="#D9FF2A" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.3">BOTH SIDES MATTER</text>
+  <text x="862" y="555" fill="#FFFFFF" font-family="monospace" font-size="12.5">source egress + destination ingress</text>
+</svg>

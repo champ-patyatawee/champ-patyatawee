@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Build a real four-pod k3s lab and watch Kubernetes NetworkPolicy move from default allow to default deny, restore DNS explicitly, and allow only the traffic you actually intend.">
+    <meta property="og:title" content="Kubernetes NetworkPolicy in Practice: Default Deny, DNS, and Least-Privilege Access — Champ Patyatawee">
+    <meta property="og:description" content="Build a real four-pod k3s lab and watch Kubernetes NetworkPolicy move from default allow to default deny, restore DNS explicitly, and allow only the traffic you actually intend.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://champ.patyatawee.com/blog/Kubernetes-Network-Policy-Default-Deny">
+    <meta property="og:image" content="https://champ.patyatawee.com/image/blog/Kubernetes-Network-Policy-Default-Deny/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kubernetes NetworkPolicy in Practice: Default Deny, DNS, and Least-Privilege Access">
+    <meta name="twitter:description" content="Build a real four-pod k3s lab and watch Kubernetes NetworkPolicy move from default allow to default deny, restore DNS explicitly, and allow only the traffic you actually intend.">
+    <meta name="twitter:image" content="https://champ.patyatawee.com/image/blog/Kubernetes-Network-Policy-Default-Deny/og.jpg">
+    <meta name="twitter:image:alt" content="Kubernetes NetworkPolicy in Practice: Default Deny, DNS, and Least-Privilege Access">
+    <!-- Thai alternate meta -->
+    <meta name="description" content="Build a real four-pod k3s lab and watch Kubernetes NetworkPolicy move from default allow to default deny, restore DNS explicitly, and allow only the traffic you actually intend." lang="th">
+    <meta property="og:locale:alternate" content="th_TH">
+    <link rel="canonical" href="https://champ.patyatawee.com/blog/Kubernetes-Network-Policy-Default-Deny">
+    <link rel="alternate" hreflang="en" href="https://champ.patyatawee.com/blog/Kubernetes-Network-Policy-Default-Deny">
+    <link rel="alternate" hreflang="th" href="https://champ.patyatawee.com/blog/Kubernetes-Network-Policy-Default-Deny">
+    <link rel="alternate" hreflang="x-default" href="https://champ.patyatawee.com/blog/Kubernetes-Network-Policy-Default-Deny">
+    <title>Kubernetes NetworkPolicy in Practice: Default Deny, DNS, and Least-Privilege Access — Champ Patyatawee</title>
+    <link rel="icon" href="../favicon.ico" sizes="any" type="image/x-icon">
+    <link rel="stylesheet" href="style.css?v=10">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <nav>
+        <div class="logo"><a href="../index.html">PATYATAWEE</a></div>
+        <div class="nav-links">
+            <a href="../index.html#about">About</a>
+            <a href="../index.html#services">Services</a>
+            <a href="../index.html#customers">Customers</a>
+            <a href="index.html" class="active">Blog</a>
+            <a href="../resume.html">Resume</a>
+        </div>
+        <div class="nav-buttons">
+            <button class="btn btn-hire-me" id="hire-me-btn">Free Consultation</button>
+        </div>
+        <button class="mobile-menu-btn" aria-label="Toggle menu">
+            <i data-lucide="menu"></i>
+        </button>
+        <div class="mobile-menu">
+            <a href="../index.html#about">About</a>
+            <a href="../index.html#services">Services</a>
+            <a href="../index.html#customers">Customers</a>
+            <a href="index.html">Blog</a>
+            <a href="../resume.html">Resume</a>
+            <a id="hire-me-mobile-btn">Free Consultation</a>
+        </div>
+
+        <div class="modal-overlay" id="contact-modal">
+            <div class="modal">
+                <button class="modal-close" aria-label="Close modal">
+                    <i data-lucide="x"></i>
+                </button>
+                <div class="modal-header">
+                    <h2 class="modal-title" id="modal-title">Get In Touch</h2>
+                </div>
+                <div class="contact-info">
+                    <div class="modal-actions">
+                        <a href="https://line.me/ti/p/~champ.patyatawee" target="_blank" rel="noopener" class="modal-action modal-action-line">
+                            <i data-lucide="message-circle"></i>
+                            <span class="modal-action-text">
+                                <span class="modal-action-label" id="modal-line-label">Add Line</span>
+                                <span class="modal-action-sub">champ.patyatawee</span>
+                            </span>
+                        </a>
+                        <a href="https://m.me/ChampPatyataweeOfficial" target="_blank" rel="noopener" class="modal-action modal-action-fb">
+                            <i data-lucide="facebook"></i>
+                            <span class="modal-action-text">
+                                <span class="modal-action-label" id="modal-fb-label">Chat on Facebook</span>
+                                <span class="modal-action-sub">Champ Patyatawee Official</span>
+                            </span>
+                        </a>
+                        <a href="mailto:champ.patyatawee@gmail.com" class="modal-action modal-action-email">
+                            <i data-lucide="mail"></i>
+                            <span class="modal-action-text">
+                                <span class="modal-action-label" id="modal-email-label">Email</span>
+                                <span class="modal-action-sub">champ.patyatawee@gmail.com</span>
+                            </span>
+                        </a>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://github.com/champ-patyatawee" class="social-link" target="_blank">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/ChampPatyatawee/" class="social-link" target="_blank">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                        </a>
+                        <a href="https://www.youtube.com/@ChampPatyataweeOfficial" class="social-link" target="_blank">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+                        </a>
+                        <a href="https://www.facebook.com/ChampPatyataweeOfficial" class="social-link" target="_blank">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="blog-post-container">
+        <article class="blog-post">
+            <a href="index.html" class="back-link"><i data-lucide="arrow-left" class="back-icon"></i> Back to Blog</a>
+            
+            <header class="post-header">
+                <h1 class="post-title" id="post-title">Kubernetes NetworkPolicy in Practice: Default Deny, DNS, and Least-Privilege Access</h1>
+                <div class="post-meta">
+                    <span class="post-date"><i data-lucide="calendar" class="meta-icon"></i> <span id="post-date">December 10, 2026</span></span>
+                    <span class="post-reading-time"><i data-lucide="clock" class="meta-icon"></i> <span id="post-reading-time">15 min read</span></span>
+                </div>
+                <div class="post-tags" id="post-tags">
+                    <span class="tag">kubernetes</span>
+<span class="tag">networkpolicy</span>
+<span class="tag">network-security</span>
+<span class="tag">k3s</span>
+<span class="tag">cni</span>
+<span class="tag">zero-trust</span>
+                </div>
+
+                <!-- Language tabs -->
+                <div class="lang-tabs" id="lang-tabs" data-has-both="false" data-has-en="true" data-has-th="false">
+                    <button class="lang-tab active" data-lang="en">English</button>
+                    <button class="lang-tab" data-lang="th">ไทย</button>
+                </div>
+            </header>
+
+            <!-- English content -->
+            <div id="content-en" class="lang-content active">
+                <div class="post-content en-content">
+                    <p>A new Kubernetes namespace is not a security boundary. Pods can usually talk to every other pod, Service, and external address until a CNI enforces something different.</p>
+<p>Kubernetes NetworkPolicy is that control. It is a namespace-scoped firewall expressed with pod labels, namespace labels, ports, and CIDR blocks. The API object is portable, but enforcement is not. A cluster can accept a perfectly valid NetworkPolicy and still send every packet through, because the CNI plugin is responsible for making the rules real.</p>
+<p>That difference between &quot;the policy exists&quot; and &quot;the traffic is blocked&quot; is the reason I built this lab.</p>
+<p><img src="../image/blog/Kubernetes-Network-Policy-Default-Deny/network-policy-lab.svg" alt="A client reaches api and db while an intruder is blocked and DNS remains available"></p>
+<p>The lab ran on the existing four-node k3s cluster: one control-plane node and three agents on Hyper-V, all on <code>v1.36.5+k3s1</code>. I created four pods in an isolated <code>netpol-lab</code> namespace, tested default allow, applied default deny in both directions, restored DNS with an explicit egress rule, and then allowed only one application path.</p>
+<p>The most useful result was not the final YAML. It was the sequence:</p>
+<ol>
+<li>Before any policy, every source reached every destination.</li>
+<li>Default deny blocked the application traffic and DNS.</li>
+<li>Allowing DNS restored name resolution but not application access.</li>
+<li>Allowing the client required both source egress and destination ingress.</li>
+<li>The intruder could send packets toward <code>api</code>, but the destination ingress rule still rejected them.</li>
+<li>External egress stayed blocked even after DNS returned.</li>
+</ol>
+<p>That is the operational mental model I want to keep.</p>
+<h2>What the lab built</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Version / setting</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kubernetes</td>
+<td>k3s <code>v1.36.5+k3s1</code></td>
+</tr>
+<tr>
+<td>Namespace</td>
+<td><code>netpol-lab</code></td>
+</tr>
+<tr>
+<td>API server workload</td>
+<td><code>hashicorp/http-echo:1.0</code></td>
+</tr>
+<tr>
+<td>Database-shaped workload</td>
+<td><code>hashicorp/http-echo:1.0</code></td>
+</tr>
+<tr>
+<td>Client and intruder</td>
+<td><code>alpine:3.20</code></td>
+</tr>
+<tr>
+<td>Service API</td>
+<td><code>api:80</code> to pod port <code>8080</code></td>
+</tr>
+<tr>
+<td>Service DB</td>
+<td><code>db:80</code> to pod port <code>8080</code></td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>No persistent volumes required</td>
+</tr>
+<tr>
+<td>CNI</td>
+<td>k3s Flannel installation with its built-in NetworkPolicy controller</td>
+</tr>
+</tbody></table>
+<p>The image IDs resolved in the cluster were:</p>
+<pre><code class="language-text">hashicorp/http-echo:1.0
+docker.io/hashicorp/http-echo@sha256:fcb75f691c8b0414d670ae570240cbf95502cc18a9ba57e982ecac589760a186
+
+alpine:3.20
+docker.io/library/alpine@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+</code></pre>
+<p>The four application identities were:</p>
+<table>
+<thead>
+<tr>
+<th>Pod label</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>app=client</code></td>
+<td>Trusted frontend traffic source</td>
+</tr>
+<tr>
+<td><code>app=api</code></td>
+<td>Service that should accept client traffic</td>
+</tr>
+<tr>
+<td><code>app=db</code></td>
+<td>Second service that should accept client traffic</td>
+</tr>
+<tr>
+<td><code>app=intruder</code></td>
+<td>Untrusted source used to prove ingress denial</td>
+</tr>
+</tbody></table>
+<h2>Understand the policy model before writing YAML</h2>
+<p>NetworkPolicy has a small API surface, but several behaviors are easy to misread.</p>
+<h3>A policy selects pods, not namespaces</h3>
+<p>Every policy lives in one namespace. Its <code>podSelector</code> selects pods in that same namespace. An empty selector selects every pod in the namespace:</p>
+<pre><code class="language-yaml">podSelector: {}
+</code></pre>
+<p>That selector is the basis for a namespace-wide default deny.</p>
+<h3>A pod is isolated only for the directions in <code>policyTypes</code></h3>
+<p>If a policy selects a pod and includes <code>Ingress</code>, ingress traffic to that pod is isolated. If it includes <code>Egress</code>, outbound traffic from that pod is isolated.</p>
+<p>Once isolated:</p>
+<ul>
+<li>a direction with no matching rules is denied;</li>
+<li>a direction with matching rules is allowed only for the declared peers and ports.</li>
+</ul>
+<p>The following policy isolates both directions and intentionally declares no rules at all:</p>
+<pre><code class="language-yaml">apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: netpol-lab
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+</code></pre>
+<p>This is a powerful object. It is also why DNS disappears immediately.</p>
+<h3>Rules are additive</h3>
+<p>Multiple policies that select the same pod do not replace each other. The allowed set is the union of every matching rule.</p>
+<p>That means a DNS policy can select all pods in the namespace, while an application policy selects only <code>app=client</code>. The client receives both sets of permissions.</p>
+<h3>Both source egress and destination ingress can be evaluated</h3>
+<p>If the source pod is selected by an egress policy and the destination pod is selected by an ingress policy, both directions must allow the connection.</p>
+<p>This is the part that surprises people. A rule on <code>api</code> does not help if <code>client</code> still has default-deny egress. A rule on <code>client</code> does not help if <code>api</code> still has default-deny ingress.</p>
+<h3>Service ports and pod ports are different</h3>
+<p>The client requested:</p>
+<pre><code class="language-text">http://api.netpol-lab.svc.cluster.local
+</code></pre>
+<p>That Service listens on port <code>80</code> and forwards to pod port <code>8080</code>.</p>
+<p>The NetworkPolicy allowed port <code>8080</code>, not port <code>80</code>. Policies ultimately select the destination pod and its port after Service translation. Confusing these two ports is a common reason a policy looks correct but blocks the traffic.</p>
+<h2>Step 1: Deploy a deliberately open demo</h2>
+<p>Create the namespace and four small workloads:</p>
+<pre><code class="language-bash">sudo k3s kubectl create namespace netpol-lab
+</code></pre>
+<p>Save the following as <code>netpol-lab.yaml</code>:</p>
+<pre><code class="language-yaml">apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  namespace: netpol-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      containers:
+        - name: api
+          image: hashicorp/http-echo:1.0
+          args:
+            - &quot;-listen=:8080&quot;
+            - &quot;-text=hello from api&quot;
+          ports:
+            - name: http
+              containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+  namespace: netpol-lab
+spec:
+  selector:
+    app: api
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db
+  namespace: netpol-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: db
+  template:
+    metadata:
+      labels:
+        app: db
+    spec:
+      containers:
+        - name: db
+          image: hashicorp/http-echo:1.0
+          args:
+            - &quot;-listen=:8080&quot;
+            - &quot;-text=hello from db&quot;
+          ports:
+            - name: http
+              containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: db
+  namespace: netpol-lab
+spec:
+  selector:
+    app: db
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: client
+  namespace: netpol-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: client
+  template:
+    metadata:
+      labels:
+        app: client
+        role: frontend
+    spec:
+      containers:
+        - name: client
+          image: alpine:3.20
+          command:
+            - /bin/sh
+            - -c
+            - sleep 3600
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: intruder
+  namespace: netpol-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: intruder
+  template:
+    metadata:
+      labels:
+        app: intruder
+        role: untrusted
+    spec:
+      containers:
+        - name: intruder
+          image: alpine:3.20
+          command:
+            - /bin/sh
+            - -c
+            - sleep 3600
+</code></pre>
+<p>Apply it and wait for the Deployments:</p>
+<pre><code class="language-bash">sudo k3s kubectl apply -f netpol-lab.yaml
+sudo k3s kubectl -n netpol-lab rollout status deployment/api deployment/db deployment/client deployment/intruder --timeout=180s
+sudo k3s kubectl -n netpol-lab get pods -o wide
+</code></pre>
+<p>The pods landed on multiple nodes:</p>
+<pre><code class="language-text">NAME                       READY   STATUS    IP           NODE
+api-67ff7bd499-db62v       1/1     Running   10.42.3.80   k3s-agent-2
+client-6b768bb4f5-wr2xf    1/1     Running   10.42.3.82   k3s-agent-2
+db-554bf47ffc-fbsb4        1/1     Running   10.42.0.69   k3s-server
+intruder-cc6f4d455-h9llw   1/1     Running   10.42.3.81   k3s-agent-2
+</code></pre>
+<p>This matters because the policy is enforced for pod-to-pod traffic across nodes. It is not a same-node-only demonstration.</p>
+<h2>Step 2: Prove the cluster starts in default allow</h2>
+<p>Before adding a policy, query both Services from both source pods:</p>
+<pre><code class="language-bash">sudo k3s kubectl -n netpol-lab exec deploy/client -- \
+  wget -qO- -T 3 http://api.netpol-lab.svc.cluster.local
+
+sudo k3s kubectl -n netpol-lab exec deploy/client -- \
+  wget -qO- -T 3 http://db.netpol-lab.svc.cluster.local
+
+sudo k3s kubectl -n netpol-lab exec deploy/intruder -- \
+  wget -qO- -T 3 http://api.netpol-lab.svc.cluster.local
+
+sudo k3s kubectl -n netpol-lab exec deploy/intruder -- \
+  wget -qO- -T 3 http://db.netpol-lab.svc.cluster.local
+</code></pre>
+<p>All four requests succeeded:</p>
+<pre><code class="language-text">hello from api
+hello from db
+hello from api
+hello from db
+</code></pre>
+<p>That is default allow. No NetworkPolicy selected these pods, so both ingress and egress were unrestricted.</p>
+<p>A Namespace alone did not isolate them. Names provide naming, RBAC scope, quota scope, and policy scope. They do not create packet filtering by themselves.</p>
+<h2>Step 3: Add default deny and watch DNS disappear</h2>
+<p>Apply the default-deny policy:</p>
+<pre><code class="language-yaml">apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: netpol-lab
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+</code></pre>
+<pre><code class="language-bash">sudo k3s kubectl apply -f default-deny.yaml
+sudo k3s kubectl -n netpol-lab get networkpolicy
+</code></pre>
+<pre><code class="language-text">NAME           POD-SELECTOR   AGE
+default-deny   &lt;none&gt;         14s
+</code></pre>
+<p>The next client request did not get a timeout from the API. It failed earlier:</p>
+<pre><code class="language-text">wget: bad address &#39;api.netpol-lab.svc.cluster.local&#39;
+</code></pre>
+<p>A direct DNS query failed as well:</p>
+<pre><code class="language-text">;; connection timed out; no servers could be reached
+nslookup: write to &#39;10.43.0.10&#39;: Connection refused
+</code></pre>
+<p>This is not a DNS bug. The pods are now isolated for egress, and the policy has no egress rules. Queries to CoreDNS are blocked like every other outbound packet.</p>
+<p>This is the first operational lesson: <strong>default deny without an explicit DNS allow will break service discovery.</strong></p>
+<h2>Step 4: Restore DNS with a narrow egress rule</h2>
+<p>Add a policy that selects every pod in <code>netpol-lab</code> and allows port 53 only to the CoreDNS pods in <code>kube-system</code>:</p>
+<pre><code class="language-yaml">apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dns-egress
+  namespace: netpol-lab
+spec:
+  podSelector: {}
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+</code></pre>
+<pre><code class="language-bash">sudo k3s kubectl apply -f dns-egress.yaml
+</code></pre>
+<p>The <code>namespaceSelector</code> and <code>podSelector</code> are in the same list item, so they are combined with AND:</p>
+<pre><code class="language-text">namespace = kube-system
+AND
+pod label k8s-app = kube-dns
+</code></pre>
+<p>That is narrower than putting them in separate list items. Separate items are ORed and would allow either every pod in <code>kube-system</code> or every <code>kube-dns</code> pod in any selected namespace, depending on the exact rule.</p>
+<p>DNS came back:</p>
+<pre><code class="language-text">Server:         10.43.0.10
+Address:        10.43.0.10:53
+
+Name:   api.netpol-lab.svc.cluster.local
+Address: 10.43.54.194
+</code></pre>
+<p>Application traffic was still blocked:</p>
+<pre><code class="language-text">wget: can&#39;t connect to remote host (10.43.54.194): Connection refused
+</code></pre>
+<p>This is the correct intermediate state. Name resolution works. Network access does not.</p>
+<h2>Step 5: Allow one application path in both directions</h2>
+<p>The client needs permission to leave <code>netpol-lab</code>, and <code>api</code> and <code>db</code> need permission to receive that traffic.</p>
+<p>This policy allows client egress to the selected application pods:</p>
+<pre><code class="language-yaml">apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-client-egress
+  namespace: netpol-lab
+spec:
+  podSelector:
+    matchLabels:
+      app: client
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - podSelector:
+            matchExpressions:
+              - key: app
+                operator: In
+                values:
+                  - api
+                  - db
+      ports:
+        - protocol: TCP
+          port: 8080
+</code></pre>
+<p>This policy allows ingress to <code>api</code> and <code>db</code>, but only from <code>client</code> on the same pod port:</p>
+<pre><code class="language-yaml">apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-client-ingress
+  namespace: netpol-lab
+spec:
+  podSelector:
+    matchExpressions:
+      - key: app
+        operator: In
+        values:
+          - api
+          - db
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: client
+      ports:
+        - protocol: TCP
+          port: 8080
+</code></pre>
+<p>Apply both:</p>
+<pre><code class="language-bash">sudo k3s kubectl apply -f allow-client.yaml
+</code></pre>
+<p>The trusted client reached both Services:</p>
+<pre><code class="language-text">hello from api
+hello from db
+</code></pre>
+<p>The <code>8080</code> value is the pod port, not the Service port. The browser or test client can keep using <code>http://api</code>, but the policy speaks in terms of the destination workload.</p>
+<h2>Step 6: Prove that ingress policy still blocks the intruder</h2>
+<p>At this point the intruder has default-deny egress, so a failed request would not prove much. I added an egress policy that lets the intruder send traffic to <code>api</code>.</p>
+<pre><code class="language-yaml">apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-intruder-probe
+  namespace: netpol-lab
+spec:
+  podSelector:
+    matchLabels:
+      app: intruder
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app: api
+      ports:
+        - protocol: TCP
+          port: 8080
+</code></pre>
+<pre><code class="language-bash">sudo k3s kubectl apply -f intruder-probe.yaml
+</code></pre>
+<p>The intruder could now resolve and send toward <code>api</code>, but the destination ingress policy still rejected the connection:</p>
+<pre><code class="language-text">wget: can&#39;t connect to remote host (10.43.54.194): Connection refused
+command terminated with exit code 1
+</code></pre>
+<p>The intruder rule allowed egress to <code>api</code>. It did not grant access to <code>db</code>:</p>
+<pre><code class="language-text">wget: can&#39;t connect to remote host (10.43.202.131): Connection refused
+command terminated with exit code 1
+</code></pre>
+<p>This is the useful proof. The allowed path is narrow in both directions:</p>
+<pre><code class="language-text">client -&gt; api:8080   allowed
+client -&gt; db:8080    allowed
+intruder -&gt; api      source egress allowed, destination ingress denied
+intruder -&gt; db       source egress denied
+</code></pre>
+<p>The final policy inventory was:</p>
+<pre><code class="language-text">NAME                   POD-SELECTOR
+allow-client-egress    app=client
+allow-client-ingress   app in (api,db)
+allow-dns-egress       &lt;none&gt;
+allow-intruder-probe   app=intruder
+default-deny           &lt;none&gt;
+</code></pre>
+<p>Several policies selected the same pods. That is expected. NetworkPolicy is additive, and the effective permission is the union of all matching rules.</p>
+<h2>Step 7: External egress is still denied</h2>
+<p>DNS allowance does not imply internet access. The client could resolve <code>example.com</code>, but the outbound TCP connection was refused:</p>
+<pre><code class="language-text">wget: can&#39;t connect to remote host (104.20.23.154): Connection refused
+command terminated with exit code 1
+</code></pre>
+<p>That is the desired default. If a workload must call a fixed external endpoint, add an <code>ipBlock</code> rule with a destination CIDR and port:</p>
+<pre><code class="language-yaml">egress:
+  - to:
+      - ipBlock:
+          cidr: 203.0.113.10/32
+    ports:
+      - protocol: TCP
+        port: 443
+</code></pre>
+<p>For a range:</p>
+<pre><code class="language-yaml">egress:
+  - to:
+      - ipBlock:
+          cidr: 198.51.100.0/24
+          except:
+            - 198.51.100.128/25
+    ports:
+      - protocol: TCP
+        port: 443
+</code></pre>
+<p>Avoid treating <code>0.0.0.0/0</code> on all ports as an egress policy. It is explicit, but it is not restrictive. A policy that allows every destination can create false confidence because the manifest now looks security-conscious while the workload still has the same reachability as before.</p>
+<h2>Why it worked on this k3s cluster</h2>
+<p>NetworkPolicy is part of the Kubernetes API, but the CNI performs enforcement. The official documentation repeats this distinction because it matters:</p>
+<ul>
+<li>The API server validates and stores the policy.</li>
+<li>The controller and CNI translate the policy into packet filtering.</li>
+<li>An unsupported CNI can leave the object present and the traffic open.</li>
+</ul>
+<p>This lab used the k3s installation on the four-node Hyper-V cluster. The built-in controller enforced the policies across pods on different nodes, which the test output demonstrated.</p>
+<p>Do not generalize from that result to every cluster. Verify the actual CNI in use:</p>
+<pre><code class="language-bash">sudo k3s kubectl -n kube-system get pods
+sudo k3s kubectl get nodes -o wide
+sudo k3s kubectl get pods -A -o wide | grep -E &#39;calico|cilium|flannel|network&#39;
+</code></pre>
+<p>The important question is not &quot;does the API accept the YAML?&quot; It is &quot;does a request that should fail actually fail?&quot;</p>
+<h2>What NetworkPolicy does not do</h2>
+<p>NetworkPolicy is a useful control, but it is not a complete security boundary.</p>
+<ul>
+<li>It does not encrypt traffic. Use mTLS or a service mesh when transport identity matters.</li>
+<li>It does not authenticate users or applications.</li>
+<li>It is not an L7 firewall. It cannot inspect HTTP paths, methods, gRPC services, or Kafka topics.</li>
+<li>It does not replace RBAC, admission control, Pod Security, image scanning, or runtime detection.</li>
+<li>It does not automatically discover the correct allow list for an existing application.</li>
+<li>It does not guarantee how host-networked pods or traffic on some node and CNI paths will be treated.</li>
+<li>It does not make a policy effective if the CNI does not enforce it.</li>
+</ul>
+<p>The right framing is defense in depth. NetworkPolicy limits reachability. It does not prove that an allowed caller is trustworthy.</p>
+<h2>A production rollout plan</h2>
+<p>The safe rollout is incremental and observable:</p>
+<ol>
+<li>Inventory namespace traffic before blocking anything. Identify service dependencies, DNS, metrics, ingress controllers, and external endpoints.</li>
+<li>Confirm that the CNI enforces NetworkPolicy with a known-good allow/deny test.</li>
+<li>Start in a non-production namespace with default deny in both directions.</li>
+<li>Add DNS egress to the cluster DNS pods on UDP and TCP port 53.</li>
+<li>Add source egress and destination ingress for each required path.</li>
+<li>Test positive and negative cases from real pods, not only from your workstation.</li>
+<li>Add observability for dropped flows where the CNI supports it.</li>
+<li>Move namespace by namespace, with an explicit rollback patch.</li>
+<li>Keep the policies in Git and test them in CI or a disposable lab.</li>
+</ol>
+<p>The positive test proves the application still works. The negative test proves the policy is doing something.</p>
+<h2>Troubleshooting checklist</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Policy exists but nothing changes</td>
+<td>Confirm the CNI actually enforces NetworkPolicy</td>
+</tr>
+<tr>
+<td>DNS breaks after default deny</td>
+<td>Add egress to <code>kube-system/kube-dns</code> on UDP and TCP 53</td>
+</tr>
+<tr>
+<td>A client to Service still fails</td>
+<td>Allow both source egress and destination ingress</td>
+</tr>
+<tr>
+<td>The policy allows port 80 but traffic still fails</td>
+<td>Allow the Service <code>targetPort</code>, such as pod port 8080</td>
+</tr>
+<tr>
+<td>Only one namespace can reach the service</td>
+<td>Use a <code>namespaceSelector</code> with the correct namespace label</td>
+</tr>
+<tr>
+<td>A rule is broader than expected</td>
+<td>Put selector fields in the same list item for AND, separate items for OR</td>
+</tr>
+<tr>
+<td>Pods on one node behave differently</td>
+<td>Test cross-node traffic and inspect the CNI&#39;s host-network behavior</td>
+</tr>
+<tr>
+<td>External endpoint fails after DNS is allowed</td>
+<td>Add an explicit <code>ipBlock</code> egress rule for the destination CIDR and port</td>
+</tr>
+<tr>
+<td>Traffic still fails after adding <code>ipBlock</code></td>
+<td>Remember that ClusterIP Services resolve to selected pods, not to a policy peer named after the Service</td>
+</tr>
+</tbody></table>
+<h2>Clean up the lab</h2>
+<p>Delete the entire namespace when the evidence is captured:</p>
+<pre><code class="language-bash">sudo k3s kubectl delete namespace netpol-lab
+</code></pre>
+<p>Check that the namespace is gone:</p>
+<pre><code class="language-bash">sudo k3s kubectl get namespace netpol-lab
+</code></pre>
+<p>The second command should return <code>NotFound</code>. The article&#39;s tests and screenshots should be committed; the disposable namespace should not be left behind.</p>
+<h2>Takeaway</h2>
+<p>The useful NetworkPolicy workflow is:</p>
+<pre><code class="language-text">default allow
+  -&gt; default deny
+  -&gt; explicit DNS
+  -&gt; explicit source egress
+  -&gt; explicit destination ingress
+  -&gt; positive and negative tests
+</code></pre>
+<p>The YAML is small. The reasoning is the product: know which pods are selected, which direction is isolated, which port the policy sees, and whether the CNI actually enforces the rule.</p>
+<p>Default allow is not a strategy. Default deny plus a tested allow list is a much better starting point.</p>
+<h2>References</h2>
+<ul>
+<li><a href="https://kubernetes.io/docs/concepts/services-networking/network-policies/">Kubernetes: Network Policies</a></li>
+<li><a href="https://kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/">Kubernetes: Declare Network Policy</a></li>
+<li><a href="https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/">Kubernetes: Network Plugins</a></li>
+<li><a href="https://docs.k3s.io/networking">K3s networking and network policy</a></li>
+</ul>
+
+                </div>
+            </div>
+
+            <!-- Thai content -->
+            <div id="content-th" class="lang-content">
+                <div class="post-content th-content">
+                    <p>A new Kubernetes namespace is not a security boundary. Pods can usually talk to every other pod, Service, and external address until a CNI enforces something different.</p>
+<p>Kubernetes NetworkPolicy is that control. It is a namespace-scoped firewall expressed with pod labels, namespace labels, ports, and CIDR blocks. The API object is portable, but enforcement is not. A cluster can accept a perfectly valid NetworkPolicy and still send every packet through, because the CNI plugin is responsible for making the rules real.</p>
+<p>That difference between &quot;the policy exists&quot; and &quot;the traffic is blocked&quot; is the reason I built this lab.</p>
+<p><img src="../image/blog/Kubernetes-Network-Policy-Default-Deny/network-policy-lab.svg" alt="A client reaches api and db while an intruder is blocked and DNS remains available"></p>
+<p>The lab ran on the existing four-node k3s cluster: one control-plane node and three agents on Hyper-V, all on <code>v1.36.5+k3s1</code>. I created four pods in an isolated <code>netpol-lab</code> namespace, tested default allow, applied default deny in both directions, restored DNS with an explicit egress rule, and then allowed only one application path.</p>
+<p>The most useful result was not the final YAML. It was the sequence:</p>
+<ol>
+<li>Before any policy, every source reached every destination.</li>
+<li>Default deny blocked the application traffic and DNS.</li>
+<li>Allowing DNS restored name resolution but not application access.</li>
+<li>Allowing the client required both source egress and destination ingress.</li>
+<li>The intruder could send packets toward <code>api</code>, but the destination ingress rule still rejected them.</li>
+<li>External egress stayed blocked even after DNS returned.</li>
+</ol>
+<p>That is the operational mental model I want to keep.</p>
+<h2>What the lab built</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Version / setting</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kubernetes</td>
+<td>k3s <code>v1.36.5+k3s1</code></td>
+</tr>
+<tr>
+<td>Namespace</td>
+<td><code>netpol-lab</code></td>
+</tr>
+<tr>
+<td>API server workload</td>
+<td><code>hashicorp/http-echo:1.0</code></td>
+</tr>
+<tr>
+<td>Database-shaped workload</td>
+<td><code>hashicorp/http-echo:1.0</code></td>
+</tr>
+<tr>
+<td>Client and intruder</td>
+<td><code>alpine:3.20</code></td>
+</tr>
+<tr>
+<td>Service API</td>
+<td><code>api:80</code> to pod port <code>8080</code></td>
+</tr>
+<tr>
+<td>Service DB</td>
+<td><code>db:80</code> to pod port <code>8080</code></td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>No persistent volumes required</td>
+</tr>
+<tr>
+<td>CNI</td>
+<td>k3s Flannel installation with its built-in NetworkPolicy controller</td>
+</tr>
+</tbody></table>
+<p>The image IDs resolved in the cluster were:</p>
+<pre><code class="language-text">hashicorp/http-echo:1.0
+docker.io/hashicorp/http-echo@sha256:fcb75f691c8b0414d670ae570240cbf95502cc18a9ba57e982ecac589760a186
+
+alpine:3.20
+docker.io/library/alpine@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+</code></pre>
+<p>The four application identities were:</p>
+<table>
+<thead>
+<tr>
+<th>Pod label</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>app=client</code></td>
+<td>Trusted frontend traffic source</td>
+</tr>
+<tr>
+<td><code>app=api</code></td>
+<td>Service that should accept client traffic</td>
+</tr>
+<tr>
+<td><code>app=db</code></td>
+<td>Second service that should accept client traffic</td>
+</tr>
+<tr>
+<td><code>app=intruder</code></td>
+<td>Untrusted source used to prove ingress denial</td>
+</tr>
+</tbody></table>
+<h2>Understand the policy model before writing YAML</h2>
+<p>NetworkPolicy has a small API surface, but several behaviors are easy to misread.</p>
+<h3>A policy selects pods, not namespaces</h3>
+<p>Every policy lives in one namespace. Its <code>podSelector</code> selects pods in that same namespace. An empty selector selects every pod in the namespace:</p>
+<pre><code class="language-yaml">podSelector: {}
+</code></pre>
+<p>That selector is the basis for a namespace-wide default deny.</p>
+<h3>A pod is isolated only for the directions in <code>policyTypes</code></h3>
+<p>If a policy selects a pod and includes <code>Ingress</code>, ingress traffic to that pod is isolated. If it includes <code>Egress</code>, outbound traffic from that pod is isolated.</p>
+<p>Once isolated:</p>
+<ul>
+<li>a direction with no matching rules is denied;</li>
+<li>a direction with matching rules is allowed only for the declared peers and ports.</li>
+</ul>
+<p>The following policy isolates both directions and intentionally declares no rules at all:</p>
+<pre><code class="language-yaml">apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: netpol-lab
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+</code></pre>
+<p>This is a powerful object. It is also why DNS disappears immediately.</p>
+<h3>Rules are additive</h3>
+<p>Multiple policies that select the same pod do not replace each other. The allowed set is the union of every matching rule.</p>
+<p>That means a DNS policy can select all pods in the namespace, while an application policy selects only <code>app=client</code>. The client receives both sets of permissions.</p>
+<h3>Both source egress and destination ingress can be evaluated</h3>
+<p>If the source pod is selected by an egress policy and the destination pod is selected by an ingress policy, both directions must allow the connection.</p>
+<p>This is the part that surprises people. A rule on <code>api</code> does not help if <code>client</code> still has default-deny egress. A rule on <code>client</code> does not help if <code>api</code> still has default-deny ingress.</p>
+<h3>Service ports and pod ports are different</h3>
+<p>The client requested:</p>
+<pre><code class="language-text">http://api.netpol-lab.svc.cluster.local
+</code></pre>
+<p>That Service listens on port <code>80</code> and forwards to pod port <code>8080</code>.</p>
+<p>The NetworkPolicy allowed port <code>8080</code>, not port <code>80</code>. Policies ultimately select the destination pod and its port after Service translation. Confusing these two ports is a common reason a policy looks correct but blocks the traffic.</p>
+<h2>Step 1: Deploy a deliberately open demo</h2>
+<p>Create the namespace and four small workloads:</p>
+<pre><code class="language-bash">sudo k3s kubectl create namespace netpol-lab
+</code></pre>
+<p>Save the following as <code>netpol-lab.yaml</code>:</p>
+<pre><code class="language-yaml">apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  namespace: netpol-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      containers:
+        - name: api
+          image: hashicorp/http-echo:1.0
+          args:
+            - &quot;-listen=:8080&quot;
+            - &quot;-text=hello from api&quot;
+          ports:
+            - name: http
+              containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+  namespace: netpol-lab
+spec:
+  selector:
+    app: api
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db
+  namespace: netpol-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: db
+  template:
+    metadata:
+      labels:
+        app: db
+    spec:
+      containers:
+        - name: db
+          image: hashicorp/http-echo:1.0
+          args:
+            - &quot;-listen=:8080&quot;
+            - &quot;-text=hello from db&quot;
+          ports:
+            - name: http
+              containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: db
+  namespace: netpol-lab
+spec:
+  selector:
+    app: db
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: client
+  namespace: netpol-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: client
+  template:
+    metadata:
+      labels:
+        app: client
+        role: frontend
+    spec:
+      containers:
+        - name: client
+          image: alpine:3.20
+          command:
+            - /bin/sh
+            - -c
+            - sleep 3600
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: intruder
+  namespace: netpol-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: intruder
+  template:
+    metadata:
+      labels:
+        app: intruder
+        role: untrusted
+    spec:
+      containers:
+        - name: intruder
+          image: alpine:3.20
+          command:
+            - /bin/sh
+            - -c
+            - sleep 3600
+</code></pre>
+<p>Apply it and wait for the Deployments:</p>
+<pre><code class="language-bash">sudo k3s kubectl apply -f netpol-lab.yaml
+sudo k3s kubectl -n netpol-lab rollout status deployment/api deployment/db deployment/client deployment/intruder --timeout=180s
+sudo k3s kubectl -n netpol-lab get pods -o wide
+</code></pre>
+<p>The pods landed on multiple nodes:</p>
+<pre><code class="language-text">NAME                       READY   STATUS    IP           NODE
+api-67ff7bd499-db62v       1/1     Running   10.42.3.80   k3s-agent-2
+client-6b768bb4f5-wr2xf    1/1     Running   10.42.3.82   k3s-agent-2
+db-554bf47ffc-fbsb4        1/1     Running   10.42.0.69   k3s-server
+intruder-cc6f4d455-h9llw   1/1     Running   10.42.3.81   k3s-agent-2
+</code></pre>
+<p>This matters because the policy is enforced for pod-to-pod traffic across nodes. It is not a same-node-only demonstration.</p>
+<h2>Step 2: Prove the cluster starts in default allow</h2>
+<p>Before adding a policy, query both Services from both source pods:</p>
+<pre><code class="language-bash">sudo k3s kubectl -n netpol-lab exec deploy/client -- \
+  wget -qO- -T 3 http://api.netpol-lab.svc.cluster.local
+
+sudo k3s kubectl -n netpol-lab exec deploy/client -- \
+  wget -qO- -T 3 http://db.netpol-lab.svc.cluster.local
+
+sudo k3s kubectl -n netpol-lab exec deploy/intruder -- \
+  wget -qO- -T 3 http://api.netpol-lab.svc.cluster.local
+
+sudo k3s kubectl -n netpol-lab exec deploy/intruder -- \
+  wget -qO- -T 3 http://db.netpol-lab.svc.cluster.local
+</code></pre>
+<p>All four requests succeeded:</p>
+<pre><code class="language-text">hello from api
+hello from db
+hello from api
+hello from db
+</code></pre>
+<p>That is default allow. No NetworkPolicy selected these pods, so both ingress and egress were unrestricted.</p>
+<p>A Namespace alone did not isolate them. Names provide naming, RBAC scope, quota scope, and policy scope. They do not create packet filtering by themselves.</p>
+<h2>Step 3: Add default deny and watch DNS disappear</h2>
+<p>Apply the default-deny policy:</p>
+<pre><code class="language-yaml">apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: netpol-lab
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+</code></pre>
+<pre><code class="language-bash">sudo k3s kubectl apply -f default-deny.yaml
+sudo k3s kubectl -n netpol-lab get networkpolicy
+</code></pre>
+<pre><code class="language-text">NAME           POD-SELECTOR   AGE
+default-deny   &lt;none&gt;         14s
+</code></pre>
+<p>The next client request did not get a timeout from the API. It failed earlier:</p>
+<pre><code class="language-text">wget: bad address &#39;api.netpol-lab.svc.cluster.local&#39;
+</code></pre>
+<p>A direct DNS query failed as well:</p>
+<pre><code class="language-text">;; connection timed out; no servers could be reached
+nslookup: write to &#39;10.43.0.10&#39;: Connection refused
+</code></pre>
+<p>This is not a DNS bug. The pods are now isolated for egress, and the policy has no egress rules. Queries to CoreDNS are blocked like every other outbound packet.</p>
+<p>This is the first operational lesson: <strong>default deny without an explicit DNS allow will break service discovery.</strong></p>
+<h2>Step 4: Restore DNS with a narrow egress rule</h2>
+<p>Add a policy that selects every pod in <code>netpol-lab</code> and allows port 53 only to the CoreDNS pods in <code>kube-system</code>:</p>
+<pre><code class="language-yaml">apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dns-egress
+  namespace: netpol-lab
+spec:
+  podSelector: {}
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+</code></pre>
+<pre><code class="language-bash">sudo k3s kubectl apply -f dns-egress.yaml
+</code></pre>
+<p>The <code>namespaceSelector</code> and <code>podSelector</code> are in the same list item, so they are combined with AND:</p>
+<pre><code class="language-text">namespace = kube-system
+AND
+pod label k8s-app = kube-dns
+</code></pre>
+<p>That is narrower than putting them in separate list items. Separate items are ORed and would allow either every pod in <code>kube-system</code> or every <code>kube-dns</code> pod in any selected namespace, depending on the exact rule.</p>
+<p>DNS came back:</p>
+<pre><code class="language-text">Server:         10.43.0.10
+Address:        10.43.0.10:53
+
+Name:   api.netpol-lab.svc.cluster.local
+Address: 10.43.54.194
+</code></pre>
+<p>Application traffic was still blocked:</p>
+<pre><code class="language-text">wget: can&#39;t connect to remote host (10.43.54.194): Connection refused
+</code></pre>
+<p>This is the correct intermediate state. Name resolution works. Network access does not.</p>
+<h2>Step 5: Allow one application path in both directions</h2>
+<p>The client needs permission to leave <code>netpol-lab</code>, and <code>api</code> and <code>db</code> need permission to receive that traffic.</p>
+<p>This policy allows client egress to the selected application pods:</p>
+<pre><code class="language-yaml">apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-client-egress
+  namespace: netpol-lab
+spec:
+  podSelector:
+    matchLabels:
+      app: client
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - podSelector:
+            matchExpressions:
+              - key: app
+                operator: In
+                values:
+                  - api
+                  - db
+      ports:
+        - protocol: TCP
+          port: 8080
+</code></pre>
+<p>This policy allows ingress to <code>api</code> and <code>db</code>, but only from <code>client</code> on the same pod port:</p>
+<pre><code class="language-yaml">apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-client-ingress
+  namespace: netpol-lab
+spec:
+  podSelector:
+    matchExpressions:
+      - key: app
+        operator: In
+        values:
+          - api
+          - db
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: client
+      ports:
+        - protocol: TCP
+          port: 8080
+</code></pre>
+<p>Apply both:</p>
+<pre><code class="language-bash">sudo k3s kubectl apply -f allow-client.yaml
+</code></pre>
+<p>The trusted client reached both Services:</p>
+<pre><code class="language-text">hello from api
+hello from db
+</code></pre>
+<p>The <code>8080</code> value is the pod port, not the Service port. The browser or test client can keep using <code>http://api</code>, but the policy speaks in terms of the destination workload.</p>
+<h2>Step 6: Prove that ingress policy still blocks the intruder</h2>
+<p>At this point the intruder has default-deny egress, so a failed request would not prove much. I added an egress policy that lets the intruder send traffic to <code>api</code>.</p>
+<pre><code class="language-yaml">apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-intruder-probe
+  namespace: netpol-lab
+spec:
+  podSelector:
+    matchLabels:
+      app: intruder
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app: api
+      ports:
+        - protocol: TCP
+          port: 8080
+</code></pre>
+<pre><code class="language-bash">sudo k3s kubectl apply -f intruder-probe.yaml
+</code></pre>
+<p>The intruder could now resolve and send toward <code>api</code>, but the destination ingress policy still rejected the connection:</p>
+<pre><code class="language-text">wget: can&#39;t connect to remote host (10.43.54.194): Connection refused
+command terminated with exit code 1
+</code></pre>
+<p>The intruder rule allowed egress to <code>api</code>. It did not grant access to <code>db</code>:</p>
+<pre><code class="language-text">wget: can&#39;t connect to remote host (10.43.202.131): Connection refused
+command terminated with exit code 1
+</code></pre>
+<p>This is the useful proof. The allowed path is narrow in both directions:</p>
+<pre><code class="language-text">client -&gt; api:8080   allowed
+client -&gt; db:8080    allowed
+intruder -&gt; api      source egress allowed, destination ingress denied
+intruder -&gt; db       source egress denied
+</code></pre>
+<p>The final policy inventory was:</p>
+<pre><code class="language-text">NAME                   POD-SELECTOR
+allow-client-egress    app=client
+allow-client-ingress   app in (api,db)
+allow-dns-egress       &lt;none&gt;
+allow-intruder-probe   app=intruder
+default-deny           &lt;none&gt;
+</code></pre>
+<p>Several policies selected the same pods. That is expected. NetworkPolicy is additive, and the effective permission is the union of all matching rules.</p>
+<h2>Step 7: External egress is still denied</h2>
+<p>DNS allowance does not imply internet access. The client could resolve <code>example.com</code>, but the outbound TCP connection was refused:</p>
+<pre><code class="language-text">wget: can&#39;t connect to remote host (104.20.23.154): Connection refused
+command terminated with exit code 1
+</code></pre>
+<p>That is the desired default. If a workload must call a fixed external endpoint, add an <code>ipBlock</code> rule with a destination CIDR and port:</p>
+<pre><code class="language-yaml">egress:
+  - to:
+      - ipBlock:
+          cidr: 203.0.113.10/32
+    ports:
+      - protocol: TCP
+        port: 443
+</code></pre>
+<p>For a range:</p>
+<pre><code class="language-yaml">egress:
+  - to:
+      - ipBlock:
+          cidr: 198.51.100.0/24
+          except:
+            - 198.51.100.128/25
+    ports:
+      - protocol: TCP
+        port: 443
+</code></pre>
+<p>Avoid treating <code>0.0.0.0/0</code> on all ports as an egress policy. It is explicit, but it is not restrictive. A policy that allows every destination can create false confidence because the manifest now looks security-conscious while the workload still has the same reachability as before.</p>
+<h2>Why it worked on this k3s cluster</h2>
+<p>NetworkPolicy is part of the Kubernetes API, but the CNI performs enforcement. The official documentation repeats this distinction because it matters:</p>
+<ul>
+<li>The API server validates and stores the policy.</li>
+<li>The controller and CNI translate the policy into packet filtering.</li>
+<li>An unsupported CNI can leave the object present and the traffic open.</li>
+</ul>
+<p>This lab used the k3s installation on the four-node Hyper-V cluster. The built-in controller enforced the policies across pods on different nodes, which the test output demonstrated.</p>
+<p>Do not generalize from that result to every cluster. Verify the actual CNI in use:</p>
+<pre><code class="language-bash">sudo k3s kubectl -n kube-system get pods
+sudo k3s kubectl get nodes -o wide
+sudo k3s kubectl get pods -A -o wide | grep -E &#39;calico|cilium|flannel|network&#39;
+</code></pre>
+<p>The important question is not &quot;does the API accept the YAML?&quot; It is &quot;does a request that should fail actually fail?&quot;</p>
+<h2>What NetworkPolicy does not do</h2>
+<p>NetworkPolicy is a useful control, but it is not a complete security boundary.</p>
+<ul>
+<li>It does not encrypt traffic. Use mTLS or a service mesh when transport identity matters.</li>
+<li>It does not authenticate users or applications.</li>
+<li>It is not an L7 firewall. It cannot inspect HTTP paths, methods, gRPC services, or Kafka topics.</li>
+<li>It does not replace RBAC, admission control, Pod Security, image scanning, or runtime detection.</li>
+<li>It does not automatically discover the correct allow list for an existing application.</li>
+<li>It does not guarantee how host-networked pods or traffic on some node and CNI paths will be treated.</li>
+<li>It does not make a policy effective if the CNI does not enforce it.</li>
+</ul>
+<p>The right framing is defense in depth. NetworkPolicy limits reachability. It does not prove that an allowed caller is trustworthy.</p>
+<h2>A production rollout plan</h2>
+<p>The safe rollout is incremental and observable:</p>
+<ol>
+<li>Inventory namespace traffic before blocking anything. Identify service dependencies, DNS, metrics, ingress controllers, and external endpoints.</li>
+<li>Confirm that the CNI enforces NetworkPolicy with a known-good allow/deny test.</li>
+<li>Start in a non-production namespace with default deny in both directions.</li>
+<li>Add DNS egress to the cluster DNS pods on UDP and TCP port 53.</li>
+<li>Add source egress and destination ingress for each required path.</li>
+<li>Test positive and negative cases from real pods, not only from your workstation.</li>
+<li>Add observability for dropped flows where the CNI supports it.</li>
+<li>Move namespace by namespace, with an explicit rollback patch.</li>
+<li>Keep the policies in Git and test them in CI or a disposable lab.</li>
+</ol>
+<p>The positive test proves the application still works. The negative test proves the policy is doing something.</p>
+<h2>Troubleshooting checklist</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Policy exists but nothing changes</td>
+<td>Confirm the CNI actually enforces NetworkPolicy</td>
+</tr>
+<tr>
+<td>DNS breaks after default deny</td>
+<td>Add egress to <code>kube-system/kube-dns</code> on UDP and TCP 53</td>
+</tr>
+<tr>
+<td>A client to Service still fails</td>
+<td>Allow both source egress and destination ingress</td>
+</tr>
+<tr>
+<td>The policy allows port 80 but traffic still fails</td>
+<td>Allow the Service <code>targetPort</code>, such as pod port 8080</td>
+</tr>
+<tr>
+<td>Only one namespace can reach the service</td>
+<td>Use a <code>namespaceSelector</code> with the correct namespace label</td>
+</tr>
+<tr>
+<td>A rule is broader than expected</td>
+<td>Put selector fields in the same list item for AND, separate items for OR</td>
+</tr>
+<tr>
+<td>Pods on one node behave differently</td>
+<td>Test cross-node traffic and inspect the CNI&#39;s host-network behavior</td>
+</tr>
+<tr>
+<td>External endpoint fails after DNS is allowed</td>
+<td>Add an explicit <code>ipBlock</code> egress rule for the destination CIDR and port</td>
+</tr>
+<tr>
+<td>Traffic still fails after adding <code>ipBlock</code></td>
+<td>Remember that ClusterIP Services resolve to selected pods, not to a policy peer named after the Service</td>
+</tr>
+</tbody></table>
+<h2>Clean up the lab</h2>
+<p>Delete the entire namespace when the evidence is captured:</p>
+<pre><code class="language-bash">sudo k3s kubectl delete namespace netpol-lab
+</code></pre>
+<p>Check that the namespace is gone:</p>
+<pre><code class="language-bash">sudo k3s kubectl get namespace netpol-lab
+</code></pre>
+<p>The second command should return <code>NotFound</code>. The article&#39;s tests and screenshots should be committed; the disposable namespace should not be left behind.</p>
+<h2>Takeaway</h2>
+<p>The useful NetworkPolicy workflow is:</p>
+<pre><code class="language-text">default allow
+  -&gt; default deny
+  -&gt; explicit DNS
+  -&gt; explicit source egress
+  -&gt; explicit destination ingress
+  -&gt; positive and negative tests
+</code></pre>
+<p>The YAML is small. The reasoning is the product: know which pods are selected, which direction is isolated, which port the policy sees, and whether the CNI actually enforces the rule.</p>
+<p>Default allow is not a strategy. Default deny plus a tested allow list is a much better starting point.</p>
+<h2>References</h2>
+<ul>
+<li><a href="https://kubernetes.io/docs/concepts/services-networking/network-policies/">Kubernetes: Network Policies</a></li>
+<li><a href="https://kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/">Kubernetes: Declare Network Policy</a></li>
+<li><a href="https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/">Kubernetes: Network Plugins</a></li>
+<li><a href="https://docs.k3s.io/networking">K3s networking and network policy</a></li>
+</ul>
+
+                </div>
+            </div>
+
+            <footer class="post-footer">
+                <div class="share-links">
+                    <span class="share-label">Share this post:</span>
+                    <a href="https://twitter.com/intent/tweet?text=Kubernetes%20NetworkPolicy%20in%20Practice%3A%20Default%20Deny%2C%20DNS%2C%20and%20Least-Privilege%20Access&url=https://champ.patyatawee.com/blog/Kubernetes-Network-Policy-Default-Deny" target="_blank" rel="noopener noreferrer" class="share-link" title="Share on Twitter">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+                    </a>
+                    <a href="https://www.facebook.com/sharer/sharer.php?u=https://champ.patyatawee.com/blog/Kubernetes-Network-Policy-Default-Deny" target="_blank" rel="noopener noreferrer" class="share-link" title="Share on Facebook">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://champ.patyatawee.com/blog/Kubernetes-Network-Policy-Default-Deny" target="_blank" rel="noopener noreferrer" class="share-link" title="Share on LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                </div>
+            </footer>
+        </article>
+    </main>
+
+    <section class="cta-section blog-cta">
+        <div class="cta-content blog-cta-content">
+            <h2 id="cta-title">Build the Right System for Your Business</h2>
+            <p id="cta-subtitle">Have an idea, starting a new project, or facing system issues? Let's talk and find the right approach for your business together.</p>
+            <button class="btn btn-primary" id="cta-hire-btn">Free Consultation</button>
+        </div>
+    </section>
+
+    <footer class="blog-footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <h3>Champ Patyatawee</h3>
+                <p>Software engineer specializing in Cloud Architecture and Applications.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-nav">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="../index.html#about">About</a></li>
+                        <li><a href="../index.html#services">Services</a></li>
+                        <li><a href="../index.html#customers">Customers</a></li>
+                        <li><a href="index.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-connect">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/ChampPatyatawee/" target="_blank" rel="noopener noreferrer">
+                            <svg class="footer-social-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                            LinkedIn
+                        </a>
+                        <a href="https://github.com/champ-patyatawee" target="_blank" rel="noopener noreferrer">
+                            <svg class="footer-social-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                            GitHub
+                        </a>
+                        <a href="https://www.youtube.com/@ChampPatyataweeOfficial" target="_blank" rel="noopener noreferrer">
+                            <svg class="footer-social-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+                            YouTube
+                        </a>
+                        <a href="https://www.facebook.com/ChampPatyataweeOfficial" target="_blank" rel="noopener noreferrer">
+                            <svg class="footer-social-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                            Facebook
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Champ Patyatawee. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <i data-lucide="arrow-up"></i>
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <script>
+        lucide.createIcons();
+
+        // ============================================
+        // Mermaid diagram rendering
+        // ============================================
+        function renderMermaidDiagrams() {
+            if (typeof mermaid === 'undefined') return;
+            var diagrams = document.querySelectorAll('.lang-content.active pre.mermaid');
+            if (diagrams.length === 0) return;
+            mermaid.initialize({ startOnLoad: false });
+            diagrams.forEach(function (el) {
+                if (el.dataset.processed === 'true') return;
+                try {
+                    mermaid.run({ nodes: [el] });
+                } catch (e) {
+                    console.error('Mermaid render failed:', e);
+                }
+            });
+        }
+
+        // ============================================
+        // Language tab switcher
+        // ============================================
+        (function() {
+            const tabs = document.querySelectorAll('.lang-tab');
+            const contents = {
+                en: document.getElementById('content-en'),
+                th: document.getElementById('content-th'),
+            };
+            const hasBoth = document.getElementById('lang-tabs').dataset.hasBoth === 'true';
+            const hasEn = document.getElementById('lang-tabs').dataset.hasEn === 'true';
+            const hasTh = document.getElementById('lang-tabs').dataset.hasTh === 'true';
+            const htmlEl = document.documentElement;
+            const postTitle = document.getElementById('post-title');
+            const postDate = document.getElementById('post-date');
+            const postReadingTime = document.getElementById('post-reading-time');
+            const postTags = document.getElementById('post-tags');
+            const ctaTitle = document.getElementById('cta-title');
+            const ctaSubtitle = document.getElementById('cta-subtitle');
+            const ctaBtn = document.getElementById('cta-hire-btn');
+            const navHireBtn = document.getElementById('hire-me-btn');
+            const navHireMobileBtn = document.getElementById('hire-me-mobile-btn');
+
+            const ctaText = {
+                en: {
+                    title: 'Build the Right System for Your Business',
+                    subtitle: "Have an idea, starting a new project, or facing system issues? Let's talk and find the right approach for your business together.",
+                    btn: 'Free Consultation',
+                },
+                th: {
+                    title: 'สร้างระบบที่ใช่สำหรับธุรกิจคุณ',
+                    subtitle: 'มีไอเดีย กำลังเริ่มโปรเจกต์ หรือกำลังเจอปัญหาด้านระบบ? ทักมาคุยกันได้ มาหาแนวทางที่เหมาะกับธุรกิจของคุณไปด้วยกัน',
+                    btn: 'ปรึกษาฟรี',
+                },
+            };
+
+            // Store per-language data from server-rendered content
+            // Values use JSON.stringify() in the build script, so no quotes needed here
+            const langData = {
+                en: {
+                    title: "Kubernetes NetworkPolicy in Practice: Default Deny, DNS, and Least-Privilege Access",
+                    date: "December 10, 2026",
+                    readingTime: "15 min read",
+                    tags: "<span class=\"tag\">kubernetes</span>\n<span class=\"tag\">networkpolicy</span>\n<span class=\"tag\">network-security</span>\n<span class=\"tag\">k3s</span>\n<span class=\"tag\">cni</span>\n<span class=\"tag\">zero-trust</span>",
+                },
+                th: {
+                    title: "Kubernetes NetworkPolicy in Practice: Default Deny, DNS, and Least-Privilege Access",
+                    date: "December 10, 2026",
+                    readingTime: "15 นาที",
+                    tags: "<span class=\"tag\">kubernetes</span>\n<span class=\"tag\">networkpolicy</span>\n<span class=\"tag\">network-security</span>\n<span class=\"tag\">k3s</span>\n<span class=\"tag\">cni</span>\n<span class=\"tag\">zero-trust</span>",
+                },
+            };
+
+            function switchLang(lang) {
+                if (lang !== 'en' && lang !== 'th') return;
+
+                // Update tab button styles
+                tabs.forEach(function(tab) {
+                    if (tab.dataset.lang === lang) {
+                        tab.classList.add('active');
+                    } else {
+                        tab.classList.remove('active');
+                    }
+                });
+
+                // Show/hide content
+                Object.keys(contents).forEach(function(key) {
+                    if (contents[key]) {
+                        if (key === lang) {
+                            contents[key].classList.add('active');
+                        } else {
+                            contents[key].classList.remove('active');
+                        }
+                    }
+                });
+
+                // Update <html lang>
+                htmlEl.setAttribute('lang', lang);
+
+                // Update CTA section text (same as homepage hire_me)
+                if (ctaText[lang]) {
+                    if (ctaTitle) ctaTitle.textContent = ctaText[lang].title;
+                    if (ctaSubtitle) ctaSubtitle.textContent = ctaText[lang].subtitle;
+                    if (ctaBtn) ctaBtn.textContent = ctaText[lang].btn;
+                    if (navHireBtn) navHireBtn.textContent = ctaText[lang].btn;
+                    if (navHireMobileBtn) navHireMobileBtn.textContent = ctaText[lang].btn;
+                }
+
+                // Update header metadata
+                if (langData[lang]) {
+                    if (postTitle) postTitle.textContent = langData[lang].title;
+                    if (postDate) postDate.textContent = langData[lang].date;
+                    if (postReadingTime) postReadingTime.textContent = langData[lang].readingTime;
+                    if (postTags) postTags.innerHTML = langData[lang].tags;
+                }
+
+                // Update URL hash
+                history.replaceState(null, '', '#' + lang);
+
+                // Re-create Lucide icons in the newly visible content
+                lucide.createIcons();
+
+                // Render Mermaid diagrams in the now-visible content
+                renderMermaidDiagrams();
+            }
+
+            // Attach click handlers
+            tabs.forEach(function(tab) {
+                tab.addEventListener('click', function() {
+                    switchLang(tab.dataset.lang);
+                });
+            });
+
+            // Hide the tab for a missing language
+            if (!hasBoth) {
+                tabs.forEach(function(tab) {
+                    if ((tab.dataset.lang === 'en' && !hasEn) || (tab.dataset.lang === 'th' && !hasTh)) {
+                        tab.style.display = 'none';
+                    }
+                });
+            }
+
+            // Check URL hash on load
+            var hash = window.location.hash.replace('#', '');
+            if (hash === 'th' || hash === 'en') {
+                // If hash requests a missing language, fallback to available one
+                if ((hash === 'en' && !hasEn) || (hash === 'th' && !hasTh)) {
+                    if (hasTh) switchLang('th');
+                    else if (hasEn) switchLang('en');
+                } else {
+                    switchLang(hash);
+                }
+            } else if (!hasBoth) {
+                // No hash and only one language available — default to it
+                if (hasTh) switchLang('th');
+                else if (hasEn) switchLang('en');
+            }
+        })();
+
+        // ============================================
+        // Mobile menu toggle
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const mobileMenu = document.querySelector('.mobile-menu');
+
+            mobileMenuBtn.addEventListener('click', function () {
+                mobileMenu.classList.toggle('active');
+            });
+
+            const mobileLinks = document.querySelectorAll('.mobile-menu a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', function () {
+                    mobileMenu.classList.remove('active');
+                });
+            });
+
+            document.addEventListener('click', function (event) {
+                if (!mobileMenu.contains(event.target) && !mobileMenuBtn.contains(event.target)) {
+                    mobileMenu.classList.remove('active');
+                }
+            });
+
+            // Modal functionality
+            const modal = document.getElementById('contact-modal');
+            const hireMeBtn = document.getElementById('hire-me-btn');
+            const hireMeMobileBtn = document.getElementById('hire-me-mobile-btn');
+            const modalCloseBtn = document.querySelector('.modal-close');
+
+            hireMeBtn.addEventListener('click', function() {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+
+            hireMeMobileBtn.addEventListener('click', function() {
+                modal.classList.add('active');
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = 'hidden';
+            });
+
+            const ctaHireBtn = document.getElementById('cta-hire-btn');
+            if (ctaHireBtn) ctaHireBtn.addEventListener('click', function() {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+
+            modalCloseBtn.addEventListener('click', function() {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+
+            // Back to top button
+            const backToTop = document.getElementById('back-to-top');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 500) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            });
+
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Image fade-in
+            document.querySelectorAll('img').forEach(img => {
+                if (img.complete) {
+                    img.classList.add('loaded');
+                } else {
+                    img.addEventListener('load', function() {
+                        this.classList.add('loaded');
+                    });
+                }
+            });
+
+            // Render Mermaid diagrams on initial load
+            renderMermaidDiagrams();
+        });
+    </script>
+</body>
+</html>

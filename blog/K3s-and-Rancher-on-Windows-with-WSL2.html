@@ -26,7 +26,7 @@
     <link rel="alternate" hreflang="x-default" href="https://champ.patyatawee.com/blog/K3s-and-Rancher-on-Windows-with-WSL2">
     <title>Build Kubernetes Lab on Windows with k3d and Rancher — Champ Patyatawee</title>
     <link rel="icon" href="../favicon.ico" sizes="any" type="image/x-icon">
-    <link rel="stylesheet" href="style.css?v=9">
+    <link rel="stylesheet" href="style.css?v=10">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
@@ -728,63 +728,6 @@ kubectl -n default rollout status deploy/nginx
         </div>
     </section>
 
-    <section class="article-services services" id="article-services">
-            <h1 data-svc-i18n="services_title">Services</h1>
-            <div class="services-container">
-                <div class="pricing-card">
-                    <div class="pricing-card-header">
-                        <i data-lucide="graduation-cap" class="service-icon"></i>
-                        <h3 data-svc-i18n="plan_coach_name">AI Coaching</h3>
-                        <p class="pricing-card-tagline" data-svc-i18n="plan_coach_tagline">Learn to build apps with AI</p>
-                    </div>
-                    <div class="pricing-card-price" data-svc-i18n="plan_coach_price">THB 1,000 / hr</div>
-                    <ul class="pricing-card-features">
-                        <li><i data-lucide="check" class="pricing-check"></i><span data-svc-i18n="plan_coach_f1">Build a web app with AI, step by step</span></li>
-                        <li><i data-lucide="check" class="pricing-check"></i><span data-svc-i18n="plan_coach_f2">Build a mobile app with AI</span></li>
-                        <li><i data-lucide="check" class="pricing-check"></i><span data-svc-i18n="plan_coach_f3">AI prompt techniques that write better code</span></li>
-                        <li><i data-lucide="check" class="pricing-check"></i><span data-svc-i18n="plan_coach_f4">From idea to a working app</span></li>
-                        <li><i data-lucide="check" class="pricing-check"></i><span data-svc-i18n="plan_coach_f5">Great for beginners &amp; business owners</span></li>
-                    </ul>
-                    <button class="btn btn-primary pricing-card-cta" data-svc-i18n="plan_cta">Start</button>
-                </div>
-                <div class="pricing-card pricing-card-popular">
-                    <span class="pricing-card-badge" data-svc-i18n="plan_badge">Most Popular</span>
-                    <div class="pricing-card-header">
-                        <i data-lucide="code-2" class="service-icon"></i>
-                        <h3 data-svc-i18n="plan_dev_name">Web &amp; Mobile App Development</h3>
-                        <p class="pricing-card-tagline" data-svc-i18n="plan_dev_tagline">Billed by actual development time</p>
-                    </div>
-                    <div class="pricing-card-price" data-svc-i18n="plan_dev_price">From THB 5,000</div>
-                    <ul class="pricing-card-features">
-                        <li><i data-lucide="check" class="pricing-check"></i><span data-svc-i18n="plan_dev_f1">Web app development</span></li>
-                        <li><i data-lucide="check" class="pricing-check"></i><span data-svc-i18n="plan_dev_f2">Mobile app development</span></li>
-                        <li><i data-lucide="check" class="pricing-check"></i><span data-svc-i18n="plan_dev_f3">API &amp; database integration</span></li>
-                        <li><i data-lucide="check" class="pricing-check"></i><span data-svc-i18n="plan_dev_f4">Cloud deployment &amp; CI/CD</span></li>
-                        <li><i data-lucide="check" class="pricing-check"></i><span data-svc-i18n="plan_dev_f6">App Store / Play Store publishing</span></li>
-                        <li><i data-lucide="check" class="pricing-check"></i><span data-svc-i18n="plan_dev_f5">Custom features for your business</span></li>
-                    </ul>
-                    <button class="btn btn-primary pricing-card-cta" data-svc-i18n="plan_cta">Start</button>
-                </div>
-                <div class="pricing-card">
-                    <div class="pricing-card-header">
-                        <i data-lucide="cloud-cog" class="service-icon"></i>
-                        <h3 data-svc-i18n="plan_cloud_name">Cloud / DevOps / SRE Consulting &amp; Delivery</h3>
-                        <p class="pricing-card-tagline" data-svc-i18n="plan_cloud_tagline">For mid-to-large scale systems</p>
-                    </div>
-                    <div class="pricing-card-price" data-svc-i18n="plan_cloud_price">From THB 10,000</div>
-                    <ul class="pricing-card-features">
-                        <li><i data-lucide="check" class="pricing-check"></i><span data-svc-i18n="plan_cloud_f1">Cloud architecture design &amp; review</span></li>
-                        <li><i data-lucide="check" class="pricing-check"></i><span data-svc-i18n="plan_cloud_f2">Kubernetes &amp; container orchestration</span></li>
-                        <li><i data-lucide="check" class="pricing-check"></i><span data-svc-i18n="plan_cloud_f3">CI/CD pipelines &amp; GitOps</span></li>
-                        <li><i data-lucide="check" class="pricing-check"></i><span data-svc-i18n="plan_cloud_f4">Monitoring, alerting &amp; incident response</span></li>
-                        <li><i data-lucide="check" class="pricing-check"></i><span data-svc-i18n="plan_cloud_f5">Security, backup &amp; disaster recovery</span></li>
-                        <li><i data-lucide="check" class="pricing-check"></i><span data-svc-i18n="plan_cloud_f6">Cloud cost optimization</span></li>
-                    </ul>
-                    <button class="btn btn-primary pricing-card-cta" data-svc-i18n="plan_cta">Start</button>
-                </div>
-            </div>
-        </section>
-
     <footer class="blog-footer">
         <div class="footer-content">
             <div class="footer-info">
@@ -893,78 +836,6 @@ kubectl -n default rollout status deploy/nginx
                 },
             };
 
-            const svcText = {
-                en: {
-                    services_title: 'Services',
-                    plan_coach_name: 'AI Coaching',
-                    plan_coach_tagline: 'Learn to build apps with AI',
-                    plan_coach_price: 'THB 1,000 / hr',
-                    plan_coach_f1: 'Build a web app with AI, step by step',
-                    plan_coach_f2: 'Build a mobile app with AI',
-                    plan_coach_f3: 'AI prompt techniques that write better code',
-                    plan_coach_f4: 'From idea to a working app',
-                    plan_coach_f5: 'Great for beginners & business owners',
-                    plan_dev_name: 'Web & Mobile App Development',
-                    plan_dev_tagline: 'Billed by actual development time',
-                    plan_badge: 'Most Popular',
-                    plan_dev_price: 'From THB 5,000',
-                    plan_dev_f1: 'Web app development',
-                    plan_dev_f2: 'Mobile app development',
-                    plan_dev_f3: 'API & database integration',
-                    plan_dev_f4: 'Cloud deployment & CI/CD',
-                    plan_dev_f6: 'App Store / Play Store publishing',
-                    plan_dev_f5: 'Custom features for your business',
-                    plan_cloud_name: 'Cloud / DevOps / SRE Consulting & Delivery',
-                    plan_cloud_tagline: 'For mid-to-large scale systems',
-                    plan_cloud_price: 'From THB 10,000',
-                    plan_cloud_f1: 'Cloud architecture design & review',
-                    plan_cloud_f2: 'Kubernetes & container orchestration',
-                    plan_cloud_f3: 'CI/CD pipelines & GitOps',
-                    plan_cloud_f4: 'Monitoring, alerting & incident response',
-                    plan_cloud_f5: 'Security, backup & disaster recovery',
-                    plan_cloud_f6: 'Cloud cost optimization',
-                    plan_cta: 'Start',
-                },
-                th: {
-                    services_title: 'บริการ',
-                    plan_coach_name: 'รับสอนสร้าง Web App, Mobile App ด้วย AI',
-                    plan_coach_tagline: 'สอนสร้างแอปด้วย AI แบบตัวต่อตัว',
-                    plan_coach_price: 'THB 1,000 / ชม.',
-                    plan_coach_f1: 'สอนสร้าง Web App ด้วย AI ทีละขั้นตอน',
-                    plan_coach_f2: 'สอนสร้าง Mobile App ด้วย AI',
-                    plan_coach_f3: 'เทคนิค Prompt ให้ AI เขียนโคดดีขึ้น',
-                    plan_coach_f4: 'จากไอเดีย → แอปใช้งานจริง',
-                    plan_coach_f5: 'เหมาะสำหรับมือใหม่และเจ้าของธุรกิจ',
-                    plan_dev_name: 'รับพัฒนา Web App & Mobile App',
-                    plan_dev_tagline: 'คิดตามระยะเวลาที่พัฒนาจริง',
-                    plan_badge: 'ยอดนิยม',
-                    plan_dev_price: 'เริ่มต้น THB 5,000',
-                    plan_dev_f1: 'พัฒนา Web App',
-                    plan_dev_f2: 'พัฒนา Mobile App',
-                    plan_dev_f3: 'เชื่อม API และ Database',
-                    plan_dev_f4: 'Deploy ขึ้นคลาวด์และ CI/CD',
-                    plan_dev_f6: 'เอาขึ้น App Store / Play Store',
-                    plan_dev_f5: 'ฟีเจอร์ตามความต้องการธุรกิจคุณ',
-                    plan_cloud_name: 'ให้คำปรึกษาและรับทำ Cloud / DevOps / SRE',
-                    plan_cloud_tagline: 'สำหรับระบบขนาดกลางถึงขนาดใหญ่',
-                    plan_cloud_price: 'เริ่มต้น THB 10,000',
-                    plan_cloud_f1: 'ออกแบบและรีวิวสถาปัตยกรรมคลาวด์',
-                    plan_cloud_f2: 'Kubernetes และจัดการ container',
-                    plan_cloud_f3: 'CI/CD pipelines และ GitOps',
-                    plan_cloud_f4: 'Monitoring, alerting และรับมือเหตุการณ์',
-                    plan_cloud_f5: 'ความปลอดภัย, backup และกู้คืนระบบ',
-                    plan_cloud_f6: 'ลดต้นทุนคลาวด์',
-                    plan_cta: 'เริ่มเลย',
-                },
-            };
-            function applySvcI18n(lang) {
-                if (!svcText[lang]) return;
-                document.querySelectorAll('[data-svc-i18n]').forEach(function(el){
-                    var k = el.getAttribute('data-svc-i18n');
-                    if (svcText[lang][k] !== undefined) el.textContent = svcText[lang][k];
-                });
-            }
-
             // Store per-language data from server-rendered content
             // Values use JSON.stringify() in the build script, so no quotes needed here
             const langData = {
@@ -1016,7 +887,6 @@ kubectl -n default rollout status deploy/nginx
                     if (navHireBtn) navHireBtn.textContent = ctaText[lang].btn;
                     if (navHireMobileBtn) navHireMobileBtn.textContent = ctaText[lang].btn;
                 }
-                applySvcI18n(lang);
 
                 // Update header metadata
                 if (langData[lang]) {
@@ -1114,12 +984,6 @@ kubectl -n default rollout status deploy/nginx
             if (ctaHireBtn) ctaHireBtn.addEventListener('click', function() {
                 modal.classList.add('active');
                 document.body.style.overflow = 'hidden';
-            });
-            document.querySelectorAll('.pricing-card-cta').forEach(function(btn){
-                btn.addEventListener('click', function(){
-                    modal.classList.add('active');
-                    document.body.style.overflow = 'hidden';
-                });
             });
 
             modalCloseBtn.addEventListener('click', function() {

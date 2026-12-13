@@ -1,0 +1,439 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+    --bg: #F7F7F4;
+    --surface: #FFFFFF;
+    --text: #111111;
+    --text-muted: #555555;
+    --primary: #1E50FF;
+    --accent: #D9FF2A;
+    --border: #111111;
+    --shadow-card: 4px 4px 0 0 #111111;
+    --radius-card: 20px;
+    --radius-btn: 16px;
+    --radius-tag: 8px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    color: var(--text);
+    font-family: 'IBM Plex Sans Thai', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+}
+
+nav {
+    position: sticky;
+    top: 16px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    width: calc(100% - 48px);
+    max-width: 1280px;
+    height: 72px;
+    margin: 16px auto 0;
+    padding: 0 2rem;
+    gap: 2rem;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow-card);
+}
+
+.logo {
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-left: auto;
+}
+
+.nav-links a {
+    position: relative;
+    padding-bottom: 4px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+}
+
+.nav-links a.active::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: var(--primary);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-btn);
+    box-shadow: 4px 4px 0 0 #111111;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 0 #111111;
+}
+
+.btn-primary {
+    background: var(--accent);
+}
+
+.showcase-main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 5rem 2rem 3.5rem;
+}
+
+.showcase-hero {
+    max-width: 850px;
+    margin-bottom: 3rem;
+}
+
+.eyebrow {
+    margin-bottom: 1rem;
+    color: var(--primary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.showcase-hero h1 {
+    margin-bottom: 1rem;
+    font-size: 4rem;
+    line-height: 1.08;
+}
+
+.showcase-hero p {
+    color: var(--text-muted);
+    font-size: 1.15rem;
+    line-height: 1.75;
+}
+
+.showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+}
+
+.showcase-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    scroll-margin-top: 110px;
+}
+
+.showcase-media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #ececf3;
+    border-bottom: 2px solid var(--border);
+}
+
+.showcase-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.showcase-media-contain img {
+    padding: 2rem;
+    object-fit: contain;
+    background: #eef0ff;
+}
+
+.showcase-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 2rem;
+}
+
+.showcase-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.showcase-kicker {
+    color: var(--primary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.open-source {
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+}
+
+.showcase-card h2 {
+    margin-bottom: 0.75rem;
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+.showcase-description {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    line-height: 1.75;
+}
+
+.showcase-delivery {
+    margin-top: 1.25rem;
+    padding: 1rem;
+    background: #f5f5ff;
+    border-left: 4px solid var(--primary);
+}
+
+.showcase-delivery strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--text);
+    font-size: 0.85rem;
+}
+
+.showcase-delivery p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1.25rem;
+}
+
+.project-tags span {
+    padding: 0.25rem 0.55rem;
+    color: var(--primary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    background: #eef0ff;
+    border: 1px solid #c9d0ff;
+    border-radius: var(--radius-tag);
+}
+
+.showcase-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 1.5rem;
+}
+
+.showcase-actions .btn {
+    padding: 8px 14px;
+    font-size: 12px;
+}
+
+.showcase-cta {
+    margin-top: 3.5rem;
+    padding: 3rem;
+    text-align: center;
+    background: var(--primary);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+.showcase-cta h2 {
+    margin-bottom: 0.75rem;
+    color: #ffffff;
+    font-size: 2.2rem;
+}
+
+.showcase-cta p {
+    max-width: 700px;
+    margin: 0 auto 1.5rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+footer {
+    padding: 3rem 2rem 2rem;
+    color: #94a3b8;
+    background: var(--text);
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.footer-inner h3 {
+    color: #ffffff;
+    font-size: 1.3rem;
+}
+
+.footer-inner p {
+    max-width: 480px;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.footer-links a {
+    color: #e2e8f0;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: var(--accent);
+}
+
+@media (max-width: 992px) {
+    nav {
+        width: calc(100% - 24px);
+        margin-top: 12px;
+        padding: 0 1.5rem;
+    }
+
+    .nav-links {
+        gap: 1rem;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+        letter-spacing: 0.8px;
+    }
+
+    .showcase-main {
+        padding: 4rem 1.5rem 3rem;
+    }
+
+    .showcase-hero h1 {
+        font-size: 3rem;
+    }
+
+    .showcase-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 860px) {
+    nav {
+        width: calc(100% - 24px);
+        gap: 1rem;
+    }
+
+    .logo {
+        font-size: 18px;
+        letter-spacing: 1.5px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .nav-cta {
+        margin-left: auto;
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+
+    .showcase-body {
+        padding: 1.5rem;
+    }
+
+    .showcase-hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .showcase-cta {
+        padding: 2rem 1.25rem;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 576px) {
+    nav {
+        width: calc(100% - 16px);
+        margin-top: 8px;
+        padding: 0 1rem;
+    }
+
+    .showcase-main {
+        padding: 3rem 1rem 2rem;
+    }
+
+    .showcase-hero h1 {
+        font-size: 2.15rem;
+    }
+
+    .showcase-card h2 {
+        font-size: 1.7rem;
+    }
+}

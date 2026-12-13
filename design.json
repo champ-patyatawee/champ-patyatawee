@@ -30,8 +30,8 @@
   },
   "typography": {
     "fontFamily": {
-      "heading": "Poppins",
-      "body": "Inter",
+      "heading": "IBM Plex Sans Thai",
+      "body": "IBM Plex Sans Thai",
       "mono": "JetBrains Mono"
     },
     "fontWeight": {

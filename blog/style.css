@@ -3,7 +3,7 @@
    Matches design system from design.json
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@400;500;600;700&family=Source+Serif+4:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap');
 @import url('https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css');
 
 :root {
@@ -48,14 +48,14 @@ body {
         linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
     background-size: 40px 40px;
     color: var(--text);
-    font-family: 'Inter', sans-serif;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     line-height: 1.6;
 }
 
 h1, h2, h3, h4, h5, h6 {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
     font-weight: 700;
     line-height: 1.2;
     color: var(--text);
@@ -97,7 +97,7 @@ nav {
 }
 
 .logo {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
     font-size: 22px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -159,7 +159,7 @@ nav {
 .btn {
     padding: 12px 28px;
     cursor: pointer;
-    font-family: 'Inter', sans-serif;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
     font-size: 14px;
     font-weight: 600;
     border: 2px solid var(--border);
@@ -326,7 +326,7 @@ nav {
 }
 
 .modal-title {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
     font-weight: 700;
     font-size: 2rem;
     color: var(--text);
@@ -383,7 +383,7 @@ nav {
 }
 
 .modal-action-label {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
     font-weight: 700;
     font-size: 1.05rem;
     color: var(--white);
@@ -510,7 +510,7 @@ nav {
 }
 
 .footer-info h3 {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
     font-weight: 700;
     font-size: 1.5rem;
     margin-bottom: 1rem;
@@ -531,7 +531,7 @@ nav {
 
 .footer-nav h4,
 .footer-connect h4 {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
     font-weight: 600;
     font-size: 0.9rem;
     margin-bottom: 1rem;
@@ -672,7 +672,7 @@ img.loaded {
 }
 
 .blog-header h1 {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
     font-weight: 700;
     font-size: 3rem;
     margin-bottom: 2.5rem;
@@ -729,7 +729,7 @@ img.loaded {
 }
 
 .post-card-title {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
     font-weight: 700;
     font-size: 1.4rem;
     margin-bottom: 0.75rem;
@@ -778,7 +778,7 @@ img.loaded {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-family: 'Inter', sans-serif;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
     font-weight: 600;
     font-size: 0.9rem;
     color: var(--primary);
@@ -842,7 +842,7 @@ img.loaded {
 }
 
 .post-title {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
     font-weight: 700;
     font-size: 2.2rem;
     line-height: 1.2;
@@ -886,7 +886,7 @@ img.loaded {
     padding: 4px 12px;
     font-size: 0.75rem;
     font-weight: 600;
-    font-family: 'Inter', sans-serif;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
     color: var(--primary);
     background-color: #EEF0FF;
     border: 2px solid var(--border);
@@ -911,8 +911,32 @@ img.loaded {
     color: var(--text);
 }
 
+.post-content.en-content {
+    font-family: 'Source Serif 4', Georgia, serif;
+    line-height: 1.85;
+}
+
+.post-content.th-content {
+    font-family: 'Noto Serif Thai', 'Source Serif 4', serif;
+    line-height: 1.95;
+}
+
+.post-content.en-content p,
+.post-content.en-content li,
+.post-content.en-content blockquote,
+.post-content.en-content td {
+    line-height: 1.85;
+}
+
+.post-content.th-content p,
+.post-content.th-content li,
+.post-content.th-content blockquote,
+.post-content.th-content td {
+    line-height: 1.95;
+}
+
 .post-content h2 {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
     font-weight: 700;
     font-size: 1.6rem;
     margin-top: 2.5rem;
@@ -923,7 +947,7 @@ img.loaded {
 }
 
 .post-content h3 {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
     font-weight: 600;
     font-size: 1.25rem;
     margin-top: 2rem;
@@ -1254,7 +1278,7 @@ pre[class*="language-"] {
 
 .blog-cta-content h2,
 .cta-content h2 {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
     font-weight: 700;
     font-size: 2.5rem;
     color: var(--white);
@@ -1294,7 +1318,7 @@ pre[class*="language-"] {
     max-width: 1280px;
 }
 .services h1 {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
     font-weight: 700;
     font-size: 3rem;
     margin-bottom: 2.5rem;
@@ -1302,9 +1326,11 @@ pre[class*="language-"] {
 }
 .services-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem;
     align-items: stretch;
+    max-width: 980px;
+    margin: 0 auto;
 }
 .pricing-card {
     background-color: var(--surface);
@@ -1332,7 +1358,7 @@ pre[class*="language-"] {
     transform: translateX(-50%);
     background-color: var(--accent);
     color: var(--text);
-    font-family: 'Poppins', sans-serif;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
     font-weight: 700;
     font-size: 0.75rem;
     letter-spacing: 1px;
@@ -1361,7 +1387,7 @@ pre[class*="language-"] {
     margin-bottom: 0.25rem;
 }
 .pricing-card-header h3 {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
     font-weight: 700;
     font-size: 1.4rem;
     color: var(--text);
@@ -1372,7 +1398,7 @@ pre[class*="language-"] {
     color: var(--text-muted);
 }
 .pricing-card-price {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
     font-weight: 700;
     font-size: 2rem;
     color: var(--primary);
@@ -1416,7 +1442,7 @@ pre[class*="language-"] {
 }
 
 .lang-tab {
-    font-family: 'Inter', sans-serif;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
     font-size: 0.85rem;
     font-weight: 600;
     text-transform: uppercase;
@@ -1478,7 +1504,7 @@ pre[class*="language-"] {
     align-items: center;
     flex-shrink: 0;
     padding: 3px 10px;
-    font-family: 'Inter', sans-serif;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
     font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -1525,6 +1551,10 @@ pre[class*="language-"] {
     .blog-cta,
     .cta-section {
         padding: 3rem 1.5rem;
+    }
+
+    .services-container {
+        grid-template-columns: 1fr;
     }
 
     .services h1 {

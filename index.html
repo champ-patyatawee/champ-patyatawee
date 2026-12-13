@@ -1,29 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Fullstack & DevOps/SRE Engineer based in Thailand. Building web applications and cloud-native infrastructure — Kubernetes, CI/CD, GitOps, AWS/GCP/Azure. 8+ years of experience helping businesses build, ship, and scale.">
-    <meta property="og:title" content="Champ Patyatawee — Fullstack & DevOps/SRE Engineer | Freelance ในไทย">
-    <meta property="og:description" content="Fullstack & DevOps/SRE Engineer based in Thailand. Building apps and cloud infrastructure — Kubernetes, CI/CD, GitOps, AWS/GCP/Azure.">
+    <meta name="description" content="ที่ปรึกษาด้าน Cloud และ AI สำหรับ Startup และ SME พร้อมออกแบบ พัฒนา Integrate และส่งมอบระบบที่พร้อมใช้งานจริง">
+    <meta property="og:title" content="Champ Patyatawee — ที่ปรึกษา Cloud และ AI">
+    <meta property="og:description" content="ออกแบบและส่งมอบระบบ Cloud, Platform Engineering และ AI สำหรับ Startup และ SME ตั้งแต่โจทย์ธุรกิจจนถึง Production">
     <meta property="og:image" content="https://champ.patyatawee.com/image/avatar/i.png">
     <meta property="og:url" content="https://champ.patyatawee.com">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="th_TH">
-    <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Champ Patyatawee — Fullstack & DevOps/SRE Engineer">
-    <meta name="twitter:description" content="Fullstack & DevOps/SRE Engineer based in Thailand. Web apps, Kubernetes, CI/CD, GitOps, cloud architecture.">
+    <meta name="twitter:title" content="Champ Patyatawee — ที่ปรึกษา Cloud และ AI">
+    <meta name="twitter:description" content="ออกแบบและส่งมอบระบบ Cloud, Platform Engineering และ AI สำหรับ Startup และ SME ตั้งแต่โจทย์ธุรกิจจนถึง Production">
     <meta name="twitter:image" content="https://champ.patyatawee.com/image/avatar/i.png">
     <link rel="canonical" href="https://champ.patyatawee.com">
-    <link rel="alternate" hreflang="en" href="https://champ.patyatawee.com">
     <link rel="alternate" hreflang="th" href="https://champ.patyatawee.com">
     <link rel="alternate" hreflang="x-default" href="https://champ.patyatawee.com">
-    <title>Champ Patyatawee — Fullstack & DevOps/SRE Engineer | Freelance ในไทย</title>
+    <title>Champ Patyatawee — Cloud, Platform Engineering & AI</title>
     <link rel="icon" href="favicon.ico" sizes="any" type="image/x-icon">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
         :root {
             --bg: #F7F7F4;
@@ -67,14 +65,14 @@
                 linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
             background-size: 40px 40px;
             color: var(--text);
-            font-family: 'Inter', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
             line-height: 1.6;
         }
 
         h1, h2, h3, h4, h5, h6 {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
             font-weight: 700;
             line-height: 1.2;
             color: var(--text);
@@ -86,13 +84,13 @@
 
         /* Scroll Animation */
         .main-content,
-            .services,
-            .customer,
+        .services,
+        .customer,
         .cta-section,
         .latest-articles,
         footer {
-            opacity: 0;
-            transform: translateY(24px);
+            opacity: 1;
+            transform: none;
             transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -126,11 +124,12 @@
         }
 
         .logo {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
             font-size: 22px;
             font-weight: 800;
             letter-spacing: 2px;
             color: var(--text);
+            white-space: nowrap;
         }
 
         .nav-links {
@@ -184,7 +183,7 @@
         .btn {
             padding: 12px 28px;
             cursor: pointer;
-            font-family: 'Inter', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
             font-size: 14px;
             font-weight: 600;
             border: 2px solid var(--border);
@@ -281,7 +280,7 @@
             background: transparent;
             border: none;
             cursor: pointer;
-            font-family: 'Inter', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
             font-size: 11px;
             font-weight: 600;
             letter-spacing: 0.5px;
@@ -356,8 +355,8 @@
         /* Main Content / Hero */
         .main-content {
             display: flex;
-            padding: 5rem 2rem;
-            min-height: 100vh;
+            padding: 4rem 2rem;
+            min-height: min(760px, calc(100vh - 88px));
             max-width: 1280px;
             margin: 0 auto;
             gap: 2rem;
@@ -401,19 +400,13 @@
         }
 
         .left-section h1 {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
             font-weight: 700;
             font-size: 40px;
             line-height: 1.25;
             margin-bottom: 1.5rem;
             color: var(--text);
-            letter-spacing: -0.02em;
-        }
-
-        html[lang="th"] .left-section h1 {
-            font-size: 52px;
-            line-height: 1.25;
-            letter-spacing: -0.01em;
+            letter-spacing: 0;
         }
 
         .hero-subtitle {
@@ -422,7 +415,7 @@
             line-height: 1.6;
             max-width: 540px;
             margin-bottom: 2rem;
-            font-family: 'Inter', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
         }
 
         .hero-ctas {
@@ -454,7 +447,7 @@
         }
 
         .stat-number {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
             font-weight: 700;
             font-size: 2.2rem;
             color: var(--primary);
@@ -468,27 +461,27 @@
             letter-spacing: 1px;
             margin-top: 0.25rem;
             font-weight: 600;
-            font-family: 'Inter', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
         }
 
         /* Services */
         .services {
-            padding: 5rem 2rem;
+            padding: 3.5rem 2rem;
             max-width: 1280px;
             margin: 0 auto;
         }
 
         .services h1 {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
             font-weight: 700;
             font-size: 3rem;
-            margin-bottom: 2.5rem;
+            margin-bottom: 2rem;
             color: var(--text);
         }
 
         .services-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 2rem;
             align-items: stretch;
         }
@@ -508,30 +501,6 @@
         .pricing-card:hover {
             transform: translate(-2px, -2px);
             box-shadow: 8px 8px 0 0 #111111;
-        }
-
-        .pricing-card-popular {
-            border-color: var(--primary);
-            background-color: #EEF0FF;
-        }
-
-        .pricing-card-badge {
-            position: absolute;
-            top: -16px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: var(--accent);
-            color: var(--text);
-            font-family: 'Poppins', sans-serif;
-            font-weight: 700;
-            font-size: 0.75rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            padding: 6px 16px;
-            border: 2px solid var(--border);
-            border-radius: var(--radius-full);
-            box-shadow: 3px 3px 0 0 #111111;
-            white-space: nowrap;
         }
 
         .pricing-card-header {
@@ -554,7 +523,7 @@
         }
 
         .pricing-card-header h3 {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
             font-weight: 700;
             font-size: 1.4rem;
             color: var(--text);
@@ -564,15 +533,6 @@
         .pricing-card-tagline {
             font-size: 0.85rem;
             color: var(--text-muted);
-        }
-
-        .pricing-card-price {
-            font-family: 'Poppins', sans-serif;
-            font-weight: 700;
-            font-size: 2rem;
-            color: var(--primary);
-            line-height: 1.1;
-            margin-bottom: 1.25rem;
         }
 
         .pricing-card-features {
@@ -605,28 +565,35 @@
 
         /* Customers */
         .customer {
-            padding: 5rem 2rem;
+            padding: 3.5rem 2rem 2rem;
             max-width: 1280px;
             margin: 0 auto;
         }
 
         .customer h1 {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
             font-weight: 700;
             font-size: 3rem;
             margin-bottom: 1rem;
             color: var(--text);
         }
 
+        .customer-subtitle {
+            max-width: 720px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
         .logo-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
             gap: 30px;
-            margin-top: 40px;
+            margin-top: 2rem;
         }
 
         .logo-item {
-            aspect-ratio: 1/1;
+            aspect-ratio: 1 / 1;
             position: relative;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -661,14 +628,14 @@
             bottom: 0;
             left: 0;
             right: 0;
-            background: var(--surface);
-            color: var(--text);
-            padding: 15px;
-            transform: translateY(100%);
-            transition: transform 0.3s ease;
             display: flex;
             flex-direction: column;
+            padding: 15px;
+            background: var(--surface);
+            color: var(--text);
             border-top: 2px solid var(--primary);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
         }
 
         .logo-item:hover .logo-info {
@@ -676,32 +643,199 @@
         }
 
         .logo-info h3 {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
             font-weight: 600;
-            font-size: 16px;
+            font-size: 1rem;
             margin-bottom: 4px;
             color: var(--text);
         }
 
         .logo-info p {
-            font-size: 13px;
+            font-size: 0.8rem;
             color: var(--text-muted);
         }
 
+        /* Featured projects */
+        .featured-projects {
+            padding: 3.5rem 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .featured-projects h1 {
+            font-family: 'IBM Plex Sans Thai', sans-serif;
+            font-weight: 700;
+            font-size: 3rem;
+            color: var(--text);
+        }
+
+        .projects-heading,
+        .articles-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .projects-heading p {
+            max-width: 620px;
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .project-card:hover,
+        .project-card:focus-within {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0 0 #111111;
+        }
+
+        .project-media {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            background: #ececf3;
+            overflow: hidden;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .project-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            transition: transform 0.35s ease;
+        }
+
+        .project-card:hover .project-media img,
+        .project-card:focus-within .project-media img {
+            transform: scale(1.03);
+        }
+
+        .project-media-contain img {
+            object-fit: contain;
+            padding: 1.5rem;
+            background: #eef0ff;
+        }
+
+        .project-card-body {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            padding: 1.5rem;
+            background: var(--surface);
+            border-top: 2px solid var(--primary);
+        }
+
+        .project-kicker {
+            margin-bottom: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--primary);
+        }
+
+        .project-card h2 {
+            margin-bottom: 0.65rem;
+            font-size: 1.35rem;
+            line-height: 1.3;
+        }
+
+        .project-card h2 a {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .project-card h2 a:hover {
+            color: var(--primary);
+        }
+
+        .project-card-description {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 1.25rem;
+        }
+
+        .project-tags span {
+            padding: 0.25rem 0.55rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--primary);
+            background: #eef0ff;
+            border: 1px solid #c9d0ff;
+            border-radius: var(--radius-tag);
+        }
+
+        .project-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid #dddddd;
+        }
+
+        .project-link {
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        .project-link-muted {
+            color: var(--text-muted);
+        }
 
         /* Latest Articles */
         .latest-articles {
-            padding: 5rem 2rem;
+            padding: 3.5rem 2rem;
             max-width: 1280px;
             margin: 0 auto;
         }
 
         .latest-articles h1 {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
             font-weight: 700;
             font-size: 3rem;
-            margin-bottom: 2.5rem;
+            margin-bottom: 0;
             color: var(--text);
+        }
+
+        .articles-heading {
+            align-items: center;
         }
 
         .latest-grid {
@@ -728,7 +862,7 @@
         }
 
         .home-post-card-title {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
             font-weight: 700;
             font-size: 1.4rem;
             margin-bottom: 0.75rem;
@@ -779,18 +913,12 @@
             margin-top: auto;
         }
 
-        .latest-footer {
-            display: flex;
-            justify-content: center;
-            margin-top: 2.5rem;
-        }
-
         .home-post-card .lang-badge {
             display: inline-block;
             padding: 2px 8px;
             font-size: 0.7rem;
             font-weight: 700;
-            font-family: 'Inter', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
             color: var(--primary);
             background: transparent;
             border: 2px solid var(--primary);
@@ -811,7 +939,7 @@
             padding: 4px 12px;
             font-size: 0.75rem;
             font-weight: 600;
-            font-family: 'Inter', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
             color: var(--primary);
             background-color: #EEF0FF;
             border: 2px solid var(--border);
@@ -829,7 +957,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
-            font-family: 'Inter', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
             font-weight: 600;
             font-size: 0.9rem;
             color: var(--primary);
@@ -844,7 +972,7 @@
 
         /* CTA Section */
         .cta-section {
-            padding: 5rem 2rem;
+            padding: 3.5rem 2rem;
             background-color: var(--primary);
         }
 
@@ -855,7 +983,7 @@
         }
 
         .cta-content h2 {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
             font-weight: 700;
             font-size: 2.5rem;
             color: var(--white);
@@ -882,7 +1010,7 @@
 
         /* Footer */
         footer {
-            padding: 4rem 2rem 2rem;
+            padding: 3rem 2rem 2rem;
             background-color: var(--black);
             color: #e2e8f0;
         }
@@ -897,7 +1025,7 @@
         }
 
         .footer-info h3 {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
             font-weight: 700;
             font-size: 1.5rem;
             margin-bottom: 1rem;
@@ -919,7 +1047,7 @@
         .footer-nav h4,
         .footer-services h4,
         .footer-connect h4 {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
             font-weight: 600;
             font-size: 0.9rem;
             margin-bottom: 1rem;
@@ -1058,7 +1186,7 @@
         }
 
         .modal-title {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
             font-weight: 700;
             font-size: 2rem;
             color: var(--text);
@@ -1115,7 +1243,7 @@
         }
 
         .modal-action-label {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
             font-weight: 700;
             font-size: 1.05rem;
             color: var(--white);
@@ -1224,7 +1352,7 @@
 
         /* Image fade-in */
         img {
-            opacity: 0;
+            opacity: 1;
             transition: opacity 0.4s ease;
         }
 
@@ -1249,28 +1377,45 @@
 
             .main-content {
                 padding: 3rem 1.5rem;
+                min-height: 0;
                 flex-direction: column-reverse;
             }
 
             .left-section {
                 padding-right: 0;
-                margin-top: 2rem;
+                margin-top: 0.25rem;
                 padding-left: 1rem;
+            }
+
+            .right-section {
+                padding: 0.25rem;
             }
 
             .left-section h1 {
                 font-size: 32px;
             }
 
-            html[lang="th"] .left-section h1 {
-                font-size: 40px;
-            }
-
             .services,
-            .customer,
+            .featured-projects,
             .cta-section,
             .latest-articles {
-                padding: 3rem 1.5rem;
+                padding: 2.5rem 1.5rem;
+            }
+
+            .project-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .project-card:last-child:nth-child(odd) {
+                grid-column: 1 / -1;
+            }
+
+            .services-container {
+                grid-template-columns: 1fr;
+            }
+
+            .customer {
+                padding: 2.5rem 1.5rem 1.5rem;
             }
 
             h1 {
@@ -1305,7 +1450,26 @@
             }
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 860px) {
+            .services-container {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-heading,
+            .articles-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-card:last-child:nth-child(odd) {
+                grid-column: auto;
+            }
+
             .nav-links,
             .nav-buttons {
                 display: none;
@@ -1392,10 +1556,6 @@
                 font-size: 28px;
             }
 
-            html[lang="th"] .left-section h1 {
-                font-size: 32px;
-            }
-
             .latest-grid {
                 grid-template-columns: 1fr;
             }
@@ -1409,25 +1569,28 @@
                 margin-right: 8px;
             }
 
-            .main-content,
             .services,
-            .customer,
+            .featured-projects,
             .cta-section,
             .latest-articles {
                 padding: 2rem 1rem;
+            }
+
+            .main-content {
+                padding: 0.75rem 1rem 1rem;
+            }
+
+            .customer {
+                padding: 2rem 1rem 1rem;
             }
 
             .left-section h1 {
                 font-size: 22px;
             }
 
-            html[lang="th"] .left-section h1 {
-                font-size: 24px;
-            }
-
             .avatar-square {
-                width: 200px;
-                height: 200px;
+                width: 150px;
+                height: 150px;
             }
 
             .hero-stats {
@@ -1477,8 +1640,8 @@
   "@type": "Person",
   "name": "Champ Patyatawee",
   "alternateName": "แชมป์ ปรัชญาทวี",
-  "jobTitle": "Fullstack & DevOps/SRE Engineer",
-  "description": "Fullstack & DevOps/SRE Engineer based in Thailand. Building web applications and cloud-native infrastructure — Kubernetes, CI/CD, GitOps, AWS, GCP, Azure, and Terraform.",
+  "jobTitle": "Cloud & AI Consultant",
+  "description": "Cloud and AI consultant for startups and SMEs, delivering production-ready systems from architecture and integration to deployment and support.",
   "url": "https://champ.patyatawee.com",
   "address": {
     "@type": "PostalAddress",
@@ -1495,7 +1658,13 @@
     "Azure",
     "Terraform",
     "Docker",
-    "Cloud Infrastructure"
+    "Cloud Infrastructure",
+    "AI Integration",
+    "AI Agents",
+    "RAG",
+    "LLM Applications",
+    "Small Language Models",
+    "Platform Engineering"
   ],
   "sameAs": [
     "https://github.com/champ-patyatawee",
@@ -1518,7 +1687,7 @@
             <a href="resume.html">Resume</a>
         </div>
         <div class="nav-buttons">
-            <button class="btn btn-hire-me" id="hire-me-btn" data-i18n="hire_me">Free Consultation</button>
+            <button class="btn btn-hire-me" id="hire-me-btn">Free Consultation</button>
         </div>
         <button class="mobile-menu-btn" aria-label="Toggle menu">
             <i data-lucide="menu"></i>
@@ -1529,7 +1698,7 @@
             <a href="#customers">Customers</a>
             <a href="blog/index.html">Blog</a>
             <a href="resume.html">Resume</a>
-            <a id="hire-me-mobile-btn" data-i18n="hire_me">Free Consultation</a>
+            <a id="hire-me-mobile-btn">Free Consultation</a>
         </div>
 
         <div class="modal-overlay" id="contact-modal">
@@ -1587,8 +1756,8 @@
     <section id="about" class="main-content">
         <div class="left-section">
             <div class="hero-text">
-                <h1 data-i18n-html="hero_title">I'm a Technology Consultant for Startups &amp; SMEs<br>Production-Ready Systems That Grow With Your Business</h1>
-                <p class="hero-subtitle" data-i18n-html="hero_subtitle">From design, infrastructure, and development to delivery and production — working in TH, SG &amp; VN.</p>
+                <h1 data-i18n-html="hero_title">ผมเป็นที่ปรึกษาด้านเทคโนโลยี Cloud และ AI สำหรับ Startup และ SME สร้างระบบที่พร้อมใช้งานและเติบโตไปกับธุรกิจ</h1>
+                <p class="hero-subtitle" data-i18n-html="hero_subtitle">From design, infrastructure, and development to delivery and production.</p>
                 <div class="hero-ctas">
                     <a href="#services" class="btn btn-secondary" data-i18n="hero_cta_services">Explore Services</a>
                     <button class="btn btn-primary" id="hero-consult-btn" data-i18n="hire_me">Free Consultation</button>
@@ -1612,61 +1781,59 @@
             <div class="pricing-card">
                 <div class="pricing-card-header">
                     <i data-lucide="graduation-cap" class="service-icon"></i>
-                    <h3 data-i18n="plan_coach_name">AI Coaching</h3>
-                    <p class="pricing-card-tagline" data-i18n="plan_coach_tagline">Learn to build apps with AI</p>
+                    <h3 data-i18n="plan_coach_name">Private Coaching</h3>
+                    <p class="pricing-card-tagline" data-i18n="plan_coach_tagline">AI, Cloud &amp; Platform Engineering, tailored to your goal</p>
                 </div>
-                <div class="pricing-card-price" data-i18n="plan_coach_price">THB 1,000 / hr</div>
                 <ul class="pricing-card-features">
-                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_coach_f1">Build a web app with AI, step by step</span></li>
-                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_coach_f2">Build a mobile app with AI</span></li>
-                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_coach_f3">AI prompt techniques that write better code</span></li>
-                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_coach_f4">From idea to a working app</span></li>
-                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_coach_f5">Great for beginners &amp; business owners</span></li>
+                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_coach_f1">Free 30-minute goal assessment</span></li>
+                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_coach_f2">Choose AI, Cloud or Platform track</span></li>
+                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_coach_f3">Personalized learning path for your level</span></li>
+                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_coach_f4">Work on your own project or use case</span></li>
+                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_coach_f5">Code and architecture reviews</span></li>
+                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_coach_f6">Post-session resources and next steps</span></li>
                 </ul>
-                <button class="btn btn-primary pricing-card-cta" data-i18n="plan_cta">Start</button>
-            </div>
-
-            <div class="pricing-card pricing-card-popular">
-                <span class="pricing-card-badge" data-i18n="plan_badge">Most Popular</span>
-                <div class="pricing-card-header">
-                    <i data-lucide="code-2" class="service-icon"></i>
-                    <h3 data-i18n="plan_dev_name">Web &amp; Mobile App Development</h3>
-                    <p class="pricing-card-tagline" data-i18n="plan_dev_tagline">Billed by actual development time</p>
-                </div>
-                <div class="pricing-card-price" data-i18n="plan_dev_price">From THB 5,000</div>
-                <ul class="pricing-card-features">
-                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_dev_f1">Web app development (React / Next.js)</span></li>
-                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_dev_f2">Mobile app development (Flutter / React Native)</span></li>
-                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_dev_f3">API &amp; database integration</span></li>
-                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_dev_f4">Cloud deployment &amp; CI/CD</span></li>
-                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_dev_f6">App Store / Play Store publishing</span></li>
-                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_dev_f5">Custom features for your business</span></li>
-                </ul>
-                <button class="btn btn-primary pricing-card-cta" data-i18n="plan_cta">Start</button>
+                <button class="btn btn-primary pricing-card-cta" data-i18n="plan_coach_cta">Book coaching call</button>
             </div>
 
             <div class="pricing-card">
                 <div class="pricing-card-header">
                     <i data-lucide="cloud-cog" class="service-icon"></i>
-                    <h3 data-i18n="plan_cloud_name">Cloud / DevOps / SRE Consulting &amp; Delivery</h3>
-                    <p class="pricing-card-tagline" data-i18n="plan_cloud_tagline">For mid-to-large scale systems</p>
+                    <h3 data-i18n="plan_cloud_name">Cloud &amp; Platform Engineering</h3>
+                    <p class="pricing-card-tagline" data-i18n="plan_cloud_tagline">Secure, reliable infrastructure for production systems</p>
                 </div>
-                <div class="pricing-card-price" data-i18n="plan_cloud_price">From THB 10,000</div>
                 <ul class="pricing-card-features">
-                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_cloud_f1">Cloud architecture design &amp; review</span></li>
-                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_cloud_f2">Kubernetes &amp; container orchestration</span></li>
-                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_cloud_f3">CI/CD pipelines &amp; GitOps</span></li>
-                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_cloud_f4">Monitoring, alerting &amp; incident response</span></li>
+                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_cloud_f1">Cloud architecture, migration &amp; review</span></li>
+                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_cloud_f2">Kubernetes &amp; container platforms</span></li>
+                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_cloud_f3">CI/CD, GitOps &amp; infrastructure as code</span></li>
+                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_cloud_f4">Observability, SLOs &amp; incident response</span></li>
                     <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_cloud_f5">Security, backup &amp; disaster recovery</span></li>
                     <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_cloud_f6">Cloud cost optimization</span></li>
                 </ul>
-                <button class="btn btn-primary pricing-card-cta" data-i18n="plan_cta">Start</button>
+                <button class="btn btn-primary pricing-card-cta" data-i18n="plan_cta">Discuss project</button>
+            </div>
+
+            <div class="pricing-card">
+                <div class="pricing-card-header">
+                    <i data-lucide="bot" class="service-icon"></i>
+                    <h3 data-i18n="plan_ai_name">Applied AI &amp; Agentic Systems</h3>
+                    <p class="pricing-card-tagline" data-i18n="plan_ai_tagline">AI integration, RAG, agents and small models, delivered to production</p>
+                </div>
+                <ul class="pricing-card-features">
+                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_ai_f1">AI use case discovery &amp; solution design</span></li>
+                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_ai_f2">AI integration into existing applications</span></li>
+                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_ai_f3">AI agents &amp; workflow orchestration</span></li>
+                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_ai_f4">AI chat, RAG &amp; private knowledge search</span></li>
+                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_ai_f5">Fine-tuning &amp; evaluation of small models</span></li>
+                    <li><i data-lucide="check" class="pricing-check"></i><span data-i18n="plan_ai_f6">Production deployment, guardrails &amp; monitoring</span></li>
+                </ul>
+                <button class="btn btn-primary pricing-card-cta" data-i18n="plan_cta">Discuss project</button>
             </div>
         </div>
     </section>
 
     <section id="customers" class="customer">
         <h1 data-i18n="customers_title">Customers</h1>
+        <p class="customer-subtitle" data-i18n="customers_subtitle">Trusted by teams across EdTech, HealthTech, HRTech, TravelTech and Ecommerce.</p>
         <div class="logo-grid">
             <div class="logo-item">
                 <img src="image/clients/skl.png" alt="SkillLane">
@@ -1711,9 +1878,27 @@
     </section>
 
     <section id="articles" class="latest-articles">
-        <h1 data-i18n="latest_title">Latest Articles</h1>
+        <div class="articles-heading">
+            <h1 data-i18n="latest_title">Latest Articles</h1>
+            <a href="blog/index.html" class="btn btn-primary" data-i18n="see_more">See More Articles <i data-lucide="arrow-right"></i></a>
+        </div>
         <div class="latest-grid">
             <!-- HOME_POSTS_START -->
+
+                <div class="home-post-card" data-en-title="Kubernetes NetworkPolicy in Practice: Default Deny, DNS, and Least-Privilege Access" data-th-title="Kubernetes NetworkPolicy in Practice: Default Deny, DNS, and Least-Privilege Access">
+                    <h2 class="home-post-card-title"><a href="blog/Kubernetes-Network-Policy-Default-Deny.html">Kubernetes NetworkPolicy in Practice: Default Deny, DNS, and Least-Privilege Access</a><span class="lang-badge">EN</span></h2>
+                    <div class="home-post-card-date"><i data-lucide="calendar" style="width:14px;height:14px;stroke-width:2;"></i> December 10, 2026</div>
+                    <p class="home-post-card-excerpt" data-en-excerpt="Build a real four-pod k3s lab and watch Kubernetes NetworkPolicy move from default allow to default deny, restore DNS explicitly, and allow only the traffic you actually intend." data-th-excerpt="Build a real four-pod k3s lab and watch Kubernetes NetworkPolicy move from default allow to default deny, restore DNS explicitly, and allow only the traffic you actually intend.">Build a real four-pod k3s lab and watch Kubernetes NetworkPolicy move from default allow to default deny, restore DNS explicitly, and allow only the traffic you actually intend.</p>
+                    <div class="home-post-card-tags"><span class="tag">kubernetes</span>
+<span class="tag">networkpolicy</span>
+<span class="tag">network-security</span>
+<span class="tag">k3s</span>
+<span class="tag">cni</span>
+<span class="tag">zero-trust</span></div>
+                    <div class="home-post-card-footer">
+                        <a href="blog/Kubernetes-Network-Policy-Default-Deny.html" class="read-more" data-i18n="read_more">Read more <i data-lucide="arrow-right" style="width:14px;height:14px;stroke-width:2.5;"></i></a>
+                    </div>
+                </div>
 
                 <div class="home-post-card" data-en-title="Redis HA on k3s: Operator-Managed Sentinel, Failover, and Data That Survives" data-th-title="Redis HA on k3s: Operator-Managed Sentinel, Failover, and Data That Survives">
                     <h2 class="home-post-card-title"><a href="blog/Redis-HA-with-Operator-and-Sentinel-on-k3s.html">Redis HA on k3s: Operator-Managed Sentinel, Failover, and Data That Survives</a><span class="lang-badge">EN</span></h2>
@@ -1745,26 +1930,66 @@
                         <a href="blog/Redis-Standalone-on-k3s.html" class="read-more" data-i18n="read_more">Read more <i data-lucide="arrow-right" style="width:14px;height:14px;stroke-width:2.5;"></i></a>
                     </div>
                 </div>
-
-                <div class="home-post-card" data-en-title="Grafana SSO with Keycloak: OIDC Login and Role Mapping" data-th-title="Grafana SSO with Keycloak: OIDC Login and Role Mapping">
-                    <h2 class="home-post-card-title"><a href="blog/Grafana-Keycloak-SSO.html">Grafana SSO with Keycloak: OIDC Login and Role Mapping</a><span class="lang-badge">EN</span></h2>
-                    <div class="home-post-card-date"><i data-lucide="calendar" style="width:14px;height:14px;stroke-width:2;"></i> November 12, 2026</div>
-                    <p class="home-post-card-excerpt" data-en-excerpt="Put Keycloak in front of Grafana, map realm groups to Grafana Admin and Viewer, and prove the difference against a running cluster." data-th-excerpt="Put Keycloak in front of Grafana, map realm groups to Grafana Admin and Viewer, and prove the difference against a running cluster.">Put Keycloak in front of Grafana, map realm groups to Grafana Admin and Viewer, and prove the difference against a running cluster.</p>
-                    <div class="home-post-card-tags"><span class="tag">grafana</span>
-<span class="tag">keycloak</span>
-<span class="tag">sso</span>
-<span class="tag">oidc</span>
-<span class="tag">kubernetes</span>
-<span class="tag">k3s</span>
-<span class="tag">security</span></div>
-                    <div class="home-post-card-footer">
-                        <a href="blog/Grafana-Keycloak-SSO.html" class="read-more" data-i18n="read_more">Read more <i data-lucide="arrow-right" style="width:14px;height:14px;stroke-width:2.5;"></i></a>
-                    </div>
-                </div>
 <!-- HOME_POSTS_END -->
         </div>
-        <div class="latest-footer">
-            <a href="blog/index.html" class="btn btn-primary" data-i18n="see_more">See More Articles <i data-lucide="arrow-right"></i></a>
+    </section>
+
+    <section id="projects" class="featured-projects">
+        <div class="projects-heading">
+            <div>
+                <h1>ผลงาน</h1>
+                <p>ตัวอย่างงาน Open-source ที่ผมออกแบบและพัฒนาด้วย AI, Application และ Cloud-native Stack</p>
+            </div>
+            <a href="showcase.html" class="btn btn-secondary">ดูโปรเจกต์ทั้งหมด</a>
+        </div>
+        <div class="project-grid">
+            <article class="project-card">
+                <a class="project-media" href="showcase.html#lermoai" aria-label="ดูรายละเอียด LermoAI">
+                    <img src="image/showcase/lermoai.png" alt="LermoAI AI learning agent interface" loading="lazy">
+                </a>
+                <div class="project-card-body">
+                    <p class="project-kicker">AI Agent</p>
+                    <h2><a href="showcase.html#lermoai">LermoAI</a></h2>
+                    <p class="project-card-description">AI agent สำหรับ personalized learning พร้อม web application และ backend สำหรับจัดการ agent workflow</p>
+                    <div class="project-tags"><span>React</span><span>TypeScript</span><span>FastAPI</span><span>Python</span></div>
+                    <div class="project-card-footer">
+                        <a class="project-link" href="showcase.html#lermoai">ดูรายละเอียด</a>
+                        <a class="project-link project-link-muted" href="https://github.com/champ-patyatawee/LermoAI" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <a class="project-media" href="showcase.html#worf" aria-label="ดูรายละเอียด Worf">
+                    <img src="image/showcase/worf.png" alt="Worf local-first productivity dashboard" loading="lazy">
+                </a>
+                <div class="project-card-body">
+                    <p class="project-kicker">Local-first AI Workspace</p>
+                    <h2><a href="showcase.html#worf">Worf</a></h2>
+                    <p class="project-card-description">Desktop productivity app รวม notes, Kanban, OKRs, terminal และ AI chat หลายโมเดลในระบบ local-first</p>
+                    <div class="project-tags"><span>Tauri 2</span><span>Rust</span><span>React</span><span>SQLite</span></div>
+                    <div class="project-card-footer">
+                        <a class="project-link" href="showcase.html#worf">ดูรายละเอียด</a>
+                        <a class="project-link project-link-muted" href="https://github.com/champ-patyatawee/worf" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <a class="project-media" href="showcase.html#langswopp" aria-label="ดูรายละเอียด LangSwopp">
+                    <img src="image/showcase/langswopp.png" alt="LangSwopp AI vocabulary generator" loading="lazy">
+                </a>
+                <div class="project-card-body">
+                    <p class="project-kicker">Mobile AI</p>
+                    <h2><a href="showcase.html#langswopp">LangSwopp</a></h2>
+                    <p class="project-card-description">แอปเรียนคำศัพท์ภาษาไทยที่สร้างชุดคำด้วย AI รองรับทั้ง cloud model และ on-device inference</p>
+                    <div class="project-tags"><span>Expo</span><span>React Native</span><span>OpenRouter</span><span>ExecuTorch</span></div>
+                    <div class="project-card-footer">
+                        <a class="project-link" href="showcase.html#langswopp">ดูรายละเอียด</a>
+                        <a class="project-link project-link-muted" href="https://github.com/champ-patyatawee/LangSwopp" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </div>
+            </article>
         </div>
     </section>
 
@@ -1781,11 +2006,6 @@
             <div class="footer-info">
                 <h3>Champ Patyatawee</h3>
                 <p data-i18n="footer_tagline">Software engineer specializing in Cloud Architecture and Applications.</p>
-                <div class="lang-switch" role="group" aria-label="Language switcher" data-lang="en">
-                    <span class="lang-switch-thumb" aria-hidden="true"></span>
-                    <button class="lang-switch-btn active" data-lang="en" aria-pressed="true">EN</button>
-                    <button class="lang-switch-btn" data-lang="th" aria-pressed="false">ไทย</button>
-                </div>
             </div>
             
             <div class="footer-links">
@@ -1802,8 +2022,9 @@
                 <div class="footer-services">
                     <h4 data-i18n="footer_services">Services</h4>
                     <ul>
-                        <li><a href="#services" data-i18n="services_paygo">Pay-as-you-go</a></li>
-                        <li><a href="#services" data-i18n="services_contract">Contract</a></li>
+                        <li><a href="#services" data-i18n="footer_service_coach">Private Coaching</a></li>
+                        <li><a href="#services" data-i18n="footer_service_cloud">Cloud &amp; Platform Engineering</a></li>
+                        <li><a href="#services" data-i18n="footer_service_ai">Applied AI &amp; Agentic Systems</a></li>
                     </ul>
                 </div>
                 
@@ -1842,59 +2063,57 @@
 
     <script>
         // ============================================
-        // Homepage language switcher (EN / TH)
+        // Homepage Thai content
         // ============================================
         (function () {
-            const STORAGE_KEY = 'patyatawee-lang';
-
             const translations = {
                 en: {
-                    doc_title: 'Champ Patyatawee — Fullstack & DevOps/SRE Engineer | Freelance ในไทย',
-                    meta_description: 'Fullstack & DevOps/SRE Engineer based in Thailand. Building web applications and cloud-native infrastructure — Kubernetes, CI/CD, GitOps, AWS/GCP/Azure. 8+ years of experience helping businesses build, ship, and scale.',
-                    og_title: 'Champ Patyatawee — Fullstack & DevOps/SRE Engineer | Freelance ในไทย',
-                    og_desc: 'Fullstack & DevOps/SRE Engineer based in Thailand. Building apps and cloud infrastructure — Kubernetes, CI/CD, GitOps, AWS/GCP/Azure.',
+                    doc_title: 'Champ Patyatawee — Cloud & AI Consultant',
+                    meta_description: 'Cloud and AI consultant for startups and SMEs, delivering production-ready systems from architecture and integration to deployment and support.',
+                    og_title: 'Champ Patyatawee — Cloud & AI Consultant',
+                    og_desc: 'Cloud, Platform Engineering and Applied AI systems for startups and SMEs, delivered from architecture to production.',
                     nav_about: 'About',
                     nav_services: 'Services',
                     nav_customers: 'Customers',
                     nav_blog: 'Blog',
                     hire_me: 'Free Consultation',
                     hero_title: 'I\'m a Technology Consultant for Startups & SMEs<br>Production-Ready Systems That Grow With Your Business',
-                    hero_subtitle: 'From design, infrastructure, and development to delivery and production — working in TH, SG & VN.',
+                    hero_subtitle: 'From design, infrastructure, and development to delivery and production.',
                     hero_cta_services: 'Explore Services',
                     stat_clients: 'Clients',
                     stat_projects: 'Projects',
                     services_title: 'Services',
-                    services_paygo: 'Pay-as-you-go',
-                    services_contract: 'Contract',
-                    plan_coach_name: 'AI Coaching',
-                    plan_coach_tagline: 'Learn to build apps with AI',
-                    plan_coach_price: 'THB 1,000 / hr',
-                    plan_coach_f1: 'Build a web app with AI, step by step',
-                    plan_coach_f2: 'Build a mobile app with AI',
-                    plan_coach_f3: 'AI prompt techniques that write better code',
-                    plan_coach_f4: 'From idea to a working app',
-                    plan_coach_f5: 'Great for beginners & business owners',
-                    plan_dev_name: 'Web & Mobile App Development',
-                    plan_dev_tagline: 'Billed by actual development time',
-                    plan_badge: 'Most Popular',
-                    plan_dev_price: 'From THB 5,000',
-                    plan_dev_f1: 'Web app development',
-                    plan_dev_f2: 'Mobile app development',
-                    plan_dev_f3: 'API & database integration',
-                    plan_dev_f4: 'Cloud deployment & CI/CD',
-                    plan_dev_f6: 'App Store / Play Store publishing',
-                    plan_dev_f5: 'Custom features for your business',
-                    plan_cloud_name: 'Cloud / DevOps / SRE Consulting & Delivery',
-                    plan_cloud_tagline: 'For mid-to-large scale systems',
-                    plan_cloud_price: 'From THB 10,000',
-                    plan_cloud_f1: 'Cloud architecture design & review',
-                    plan_cloud_f2: 'Kubernetes & container orchestration',
-                    plan_cloud_f3: 'CI/CD pipelines & GitOps',
-                    plan_cloud_f4: 'Monitoring, alerting & incident response',
+                    footer_service_coach: 'Private Coaching',
+                    footer_service_cloud: 'Cloud & Platform Engineering',
+                    footer_service_ai: 'Applied AI & Agentic Systems',
+                    plan_coach_name: 'Private Coaching',
+                    plan_coach_tagline: 'AI, Cloud & Platform Engineering, tailored to your goal',
+                    plan_coach_f1: 'Free 30-minute goal assessment',
+                    plan_coach_f2: 'Choose AI, Cloud or Platform track',
+                    plan_coach_f3: 'Personalized learning path for your level',
+                    plan_coach_f4: 'Work on your own project or use case',
+                    plan_coach_f5: 'Code and architecture reviews',
+                    plan_coach_f6: 'Post-session resources and next steps',
+                    plan_coach_cta: 'Book coaching call',
+                    plan_cloud_name: 'Cloud & Platform Engineering',
+                    plan_cloud_tagline: 'Secure, reliable infrastructure for production systems',
+                    plan_cloud_f1: 'Cloud architecture, migration & review',
+                    plan_cloud_f2: 'Kubernetes & container platforms',
+                    plan_cloud_f3: 'CI/CD, GitOps & infrastructure as code',
+                    plan_cloud_f4: 'Observability, SLOs & incident response',
                     plan_cloud_f5: 'Security, backup & disaster recovery',
                     plan_cloud_f6: 'Cloud cost optimization',
-                    plan_cta: 'Start',
+                    plan_ai_name: 'Applied AI & Agentic Systems',
+                    plan_ai_tagline: 'AI integration, RAG, agents and small models, delivered to production',
+                    plan_ai_f1: 'AI use case discovery & solution design',
+                    plan_ai_f2: 'AI integration into existing applications',
+                    plan_ai_f3: 'AI agents & workflow orchestration',
+                    plan_ai_f4: 'AI chat, RAG & private knowledge search',
+                    plan_ai_f5: 'Fine-tuning & evaluation of small models',
+                    plan_ai_f6: 'Production deployment, guardrails & monitoring',
+                    plan_cta: 'Discuss project',
                     customers_title: 'Customers',
+                    customers_subtitle: 'Trusted by teams across EdTech, HealthTech, HRTech, TravelTech and Ecommerce.',
                     ind_edtech: 'EdTech',
                     ind_healthtech: 'HealthTech',
                     ind_hrtech: 'HRTech',
@@ -1916,52 +2135,52 @@
                     contact_email: 'Email',
                 },
                 th: {
-                    doc_title: 'Champ Patyatawee — Fullstack & DevOps/SRE Engineer | ฟรีแลนซ์ในไทย',
-                    meta_description: 'วิศวกร Fullstack และ DevOps/SRE ในประเทศไทย สร้างเว็บแอปพลิเคชันและโครงสร้างพื้นฐานแบบ Cloud-Native — Kubernetes, CI/CD, GitOps, AWS/GCP/Azure ประสบการณ์กว่า 8 ปี ช่วยธุรกิจสร้าง จัดส่ง และขยายระบบ',
-                    og_title: 'Champ Patyatawee — Fullstack & DevOps/SRE Engineer | ฟรีแลนซ์ในไทย',
-                    og_desc: 'วิศวกร Fullstack และ DevOps/SRE ในประเทศไทย สร้างแอปพลิเคชันและโครงสร้างพื้นฐานคลาวด์ — Kubernetes, CI/CD, GitOps, AWS/GCP/Azure',
+                    doc_title: 'Champ Patyatawee — Cloud, Platform Engineering & AI',
+                    meta_description: 'ที่ปรึกษาด้าน Cloud, Platform Engineering และ AI สำหรับ Startup/SME ตั้งแต่การออกแบบระบบ พัฒนา Deploy ไปจนถึงดูแล Production',
+                    og_title: 'Champ Patyatawee — ที่ปรึกษา Cloud และ AI',
+                    og_desc: 'ออกแบบและส่งมอบระบบ Cloud, Platform Engineering และ AI สำหรับ Startup และ SME ตั้งแต่โจทย์ธุรกิจจนถึง Production',
                     nav_about: 'เกี่ยวกับ',
                     nav_services: 'บริการ',
                     nav_customers: 'ลูกค้า',
                     nav_blog: 'บล็อก',
                     hire_me: 'ปรึกษาฟรี',
-                    hero_title: 'ผมเป็นที่ปรึกษาด้านเทคโนโลยีและ AI สำหรับ Startup/SME สร้างระบบที่พร้อมใช้งานและเติบโตไปกับธุรกิจ',
+                    hero_title: 'ผมเป็นที่ปรึกษาด้านเทคโนโลยี Cloud และ AI สำหรับ Startup และ SME สร้างระบบที่พร้อมใช้งานและเติบโตไปกับธุรกิจ',
                     hero_subtitle: 'ตั้งแต่ออกแบบ วางระบบ พัฒนา ไปจนถึงส่งมอบและดูแลระบบ',
                     hero_cta_services: 'ดูบริการ',
                     stat_clients: 'ลูกค้า',
                     stat_projects: 'โปรเจกต์',
                     services_title: 'บริการ',
-                    services_paygo: 'จ่ายตามการใช้งาน',
-                    services_contract: 'สัญญา',
-                    plan_coach_name: 'รับสอนสร้าง Web App, Mobile App ด้วย AI',
-                    plan_coach_tagline: 'สอนสร้างแอปด้วย AI แบบตัวต่อตัว',
-                    plan_coach_price: 'THB 1,000 / ชม.',
-                    plan_coach_f1: 'สอนสร้าง Web App ด้วย AI ทีละขั้นตอน',
-                    plan_coach_f2: 'สอนสร้าง Mobile App ด้วย AI',
-                    plan_coach_f3: 'เทคนิค Prompt ให้ AI เขียนโค้ดดีขึ้น',
-                    plan_coach_f4: 'จากไอเดีย → แอปใช้งานจริง',
-                    plan_coach_f5: 'เหมาะสำหรับมือใหม่และเจ้าของธุรกิจ',
-                    plan_dev_name: 'รับพัฒนา Web App & Mobile App',
-                    plan_dev_tagline: 'คิดตามระยะเวลาที่พัฒนาจริง',
-                    plan_badge: 'ยอดนิยม',
-                    plan_dev_price: 'เริ่มต้น THB 5,000',
-                    plan_dev_f1: 'พัฒนา Web App',
-                    plan_dev_f2: 'พัฒนา Mobile App',
-                    plan_dev_f3: 'เชื่อม API และ Database',
-                    plan_dev_f4: 'Deploy ขึ้นคลาวด์และ CI/CD',
-                    plan_dev_f6: 'เอาขึ้น App Store / Play Store',
-                    plan_dev_f5: 'ฟีเจอร์ตามความต้องการธุรกิจคุณ',
-                    plan_cloud_name: 'ให้คำปรึกษาและรับทำ Cloud / DevOps / SRE',
-                    plan_cloud_tagline: 'สำหรับระบบขนาดกลางถึงขนาดใหญ่',
-                    plan_cloud_price: 'เริ่มต้น THB 10,000',
-                    plan_cloud_f1: 'ออกแบบและรีวิวสถาปัตยกรรมคลาวด์',
-                    plan_cloud_f2: 'Kubernetes และจัดการ container',
-                    plan_cloud_f3: 'CI/CD pipelines และ GitOps',
-                    plan_cloud_f4: 'Monitoring, alerting และรับมือเหตุการณ์',
+                    footer_service_coach: 'Private Coaching',
+                    footer_service_cloud: 'Cloud & Platform Engineering',
+                    footer_service_ai: 'Applied AI & Agentic Systems',
+                    plan_coach_name: 'Private Coaching',
+                    plan_coach_tagline: 'AI, Cloud และ Platform Engineering ปรับตามเป้าหมายของคุณ',
+                    plan_coach_f1: 'ประเมินเป้าหมายฟรี 30 นาที',
+                    plan_coach_f2: 'เลือกเรียน AI, Cloud หรือ Platform',
+                    plan_coach_f3: 'ออกแบบ Learning Path ตามระดับของคุณ',
+                    plan_coach_f4: 'เรียนจากโปรเจกต์หรือ use case ของคุณ',
+                    plan_coach_f5: 'ตรวจโค้ดและ Architecture',
+                    plan_coach_f6: 'สรุปแหล่งเรียนรู้และขั้นตอนต่อไปหลังจบคลาส',
+                    plan_coach_cta: 'จองคลาส',
+                    plan_cloud_name: 'Cloud & Platform Engineering',
+                    plan_cloud_tagline: 'โครงสร้างพื้นฐานที่ปลอดภัยและเชื่อถือได้สำหรับ Production',
+                    plan_cloud_f1: 'ออกแบบ รีวิว และย้ายระบบขึ้นคลาวด์',
+                    plan_cloud_f2: 'Kubernetes และแพลตฟอร์ม container',
+                    plan_cloud_f3: 'CI/CD, GitOps และ Infrastructure as Code',
+                    plan_cloud_f4: 'Monitoring, SLO และการรับมือเหตุการณ์',
                     plan_cloud_f5: 'ความปลอดภัย, backup และกู้คืนระบบ',
                     plan_cloud_f6: 'ลดต้นทุนคลาวด์',
-                    plan_cta: 'เริ่มเลย',
+                    plan_ai_name: 'Applied AI & Agentic Systems',
+                    plan_ai_tagline: 'Integrate AI, RAG, Agent และ Small Model ให้พร้อมใช้งานจริง',
+                    plan_ai_f1: 'สำรวจ use case และออกแบบ AI solution',
+                    plan_ai_f2: 'Integrate AI เข้ากับแอปและระบบเดิม',
+                    plan_ai_f3: 'ออกแบบ AI Agent และ Workflow',
+                    plan_ai_f4: 'AI Chat, RAG และค้นหาความรู้ภายในองค์กร',
+                    plan_ai_f5: 'Fine-tune และประเมิน Small Model',
+                    plan_ai_f6: 'Deploy, guardrails และ Monitoring สำหรับ Production',
+                    plan_cta: 'ปรึกษาโปรเจกต์',
                     customers_title: 'ลูกค้า',
+                    customers_subtitle: 'ได้รับความไว้วางใจจากทีมในกลุ่ม EdTech, HealthTech, HRTech, TravelTech และ Ecommerce',
                     ind_edtech: 'เทคโนโลยีการศึกษา',
                     ind_healthtech: 'เทคโนโลยีสุขภาพ',
                     ind_hrtech: 'เทคโนโลยีทรัพยากรบุคคล',
@@ -1983,15 +2202,6 @@
                     contact_email: 'อีเมล',
                 },
             };
-
-            function getDefaultLang() {
-                try {
-                    const saved = localStorage.getItem(STORAGE_KEY);
-                    if (saved === 'en' || saved === 'th') return saved;
-                } catch (e) {}
-                if (navigator.language && navigator.language.toLowerCase().indexOf('th') === 0) return 'th';
-                return 'en';
-            }
 
             function setMeta(selector, attr, value) {
                 const el = document.querySelector(selector);
@@ -2055,42 +2265,19 @@
                 // Blog cards
                 swapHomeCards(lang);
 
-                // Toggle buttons
-                document.querySelectorAll('.lang-switch').forEach(function (group) {
-                    group.setAttribute('data-lang', lang);
-                });
-                document.querySelectorAll('.lang-switch-btn').forEach(function (btn) {
-                    const isActive = btn.dataset.lang === lang;
-                    btn.classList.toggle('active', isActive);
-                    btn.setAttribute('aria-pressed', String(isActive));
-                });
-            }
-
-            function saveLang(lang) {
-                try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
             }
 
             document.addEventListener('DOMContentLoaded', function () {
-                document.querySelectorAll('.lang-switch-btn').forEach(function (btn) {
-                    btn.addEventListener('click', function () {
-                        const lang = btn.dataset.lang;
-                        saveLang(lang);
-                        applyLanguage(lang);
-                        lucide.createIcons();
-                    });
-                });
-
-                // Respect a #en / #th deep link on load, otherwise use saved/browser default
-                const hash = window.location.hash.replace('#', '');
-                const initial = (hash === 'en' || hash === 'th') ? hash : getDefaultLang();
-                applyLanguage(initial);
+                applyLanguage('th');
             });
         })();
     </script>
 
     <script>
         // Initialize Lucide icons
-        lucide.createIcons();
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+        }
 
         // Mobile menu toggle
         document.addEventListener('DOMContentLoaded', function () {
@@ -2115,7 +2302,7 @@
                     mobileMenu.classList.remove('active');
                 }
             });
-            
+
             // Modal functionality
             const modal = document.getElementById('contact-modal');
             const hireMeBtn = document.getElementById('hire-me-btn');
